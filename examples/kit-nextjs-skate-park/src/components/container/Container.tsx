@@ -1,4 +1,4 @@
-import { Placeholder } from '@sitecore-content-sdk/nextjs';
+// import { Placeholder } from '@sitecore-content-sdk/nextjs';
 import React, { JSX } from 'react';
 import { ComponentProps } from 'lib/component-props';
 
@@ -9,14 +9,14 @@ interface ContainerProps extends ComponentProps {
   };
 }
 
-const Container = ({ params, rendering }: ContainerProps): JSX.Element => {
+const Container = ({ params }: ContainerProps): JSX.Element => {
   const {
     styles,
     RenderingIdentifier: id,
     BackgroundImage: backgroundImage,
-    DynamicPlaceholderId,
+    // DynamicPlaceholderId,
   } = params;
-  const phKey = `container-${DynamicPlaceholderId}`;
+  // const phKey = `container-${DynamicPlaceholderId}`;
 
   // Extract the mediaurl from rendering parameters
   const mediaUrlPattern = new RegExp(/mediaurl=\"([^"]*)\"/, 'i');
@@ -34,9 +34,8 @@ const Container = ({ params, rendering }: ContainerProps): JSX.Element => {
   return (
     <div className={`component container-default ${styles}`} id={id}>
       <div className="component-content" style={backgroundStyle}>
-        <div className="row">
-          <Placeholder name={phKey} rendering={rendering} />
-        </div>
+        <div className="text-red-600 text-3xl">omar</div>
+        <div className="row">{/* <Placeholder name={phKey} rendering={rendering} /> */}</div>
       </div>
     </div>
   );
