@@ -11,7 +11,11 @@ module.exports = {
       colors: {
         tertiary_press: '#E4E2DF',
         tertiary_hover: '#F2F0EE',
-        tertiary_action: '#3B3D3C', // press bg when NOT selected
+        tertiary_action: '#3B3D3C',
+        border_focus: '#0B2741',
+        tertiary_default: '#A6A29F',
+        tertiary_hover_2: '#666765',
+        // press bg wheSn NOT selected
         // press bg when NOT selected
         // press bg when NOT selected
 

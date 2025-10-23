@@ -61,18 +61,22 @@ const RadioButton: React.FC<RadioButtonProps> = ({
         className={[
           'relative inline-flex items-center justify-center',
           'w-[1.25rem] h-[1.25rem] rounded-full',
-          'border border-grayScale-400 bg-white',
+          // RING / BORDER LOGIC:
+          // - not selected: normal ring = tertiary_default, hover ring = tertiary_hover_2
+          // - selected:     ring = border_focus
+          checked
+            ? 'border border-border_focus'
+            : 'border border-tertiary_default peer-hover:border-tertiary_hover_2',
+          'bg-white',
           // inner dot
           "after:content-[''] after:block after:rounded-full after:transition-transform after:duration-200",
           'after:w-[0.625rem] after:h-[0.625rem] after:scale-0',
-          checked
-            ? 'after:scale-100 after:bg-icon-secondary border-ocean-600'
-            : 'after:bg-transparent',
+          checked ? 'after:scale-100 after:bg-icon-secondary' : 'after:bg-transparent',
           // press-only ring when NOT selected
           !disabled && !checked && 'active:ring-2 active:ring-tertiary_action active:ring-offset-0',
-          // keep your existing interactions
-          !disabled && checked && 'peer-hover:after:bg-icon-secondary_hover',
+          // nice press micro-interaction
           !disabled && 'active:scale-95',
+          // disabled
           disabled && 'border-grayScale-300 bg-grayScale-100',
         ].join(' ')}
       />
@@ -80,7 +84,7 @@ const RadioButton: React.FC<RadioButtonProps> = ({
         className={[
           'text-[1rem] leading-[1.5rem]',
           disabled ? 'text-grayScale-500' : 'text-text-secondary',
-          emphasizeSelected && checked ? 'text-text-primary' : '',
+          emphasizeSelected && checked ? 'text-text-primary font-bold' : 'font-normal',
         ].join(' ')}
       >
         {label}

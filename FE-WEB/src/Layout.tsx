@@ -7,6 +7,7 @@ import { Field, DesignLibrary, Page, Placeholder } from '@sitecore-content-sdk/n
 import Scripts from 'src/Scripts';
 import { CardStaticMUI } from './UI/Components/TestComponents/CardStaticMUI';
 import RadioButton from './UI/Components/Atoms/RadioButton';
+import Checkbox from './UI/Components/Atoms/CheckBox';
 
 interface LayoutProps {
   page: Page;
@@ -23,7 +24,10 @@ const Layout = ({ page }: LayoutProps): JSX.Element => {
   const fields = route?.fields as RouteFields;
   const mainClassPageEditing = mode.isEditing ? 'editing-mode' : 'prod-mode';
   const importMapDynamic = () => import('.sitecore/import-map');
-  const [val, setVal] = useState('b');
+  const [val, setVal] = useState<string>('b'); // for the “selected tiles”
+
+  const [valA, setValA] = useState<boolean>(true); // for the “selected tiles”
+  const [group, setGroup] = useState<{ a: boolean; b: boolean }>({ a: false, b: true });
 
   return (
     <>
@@ -135,6 +139,69 @@ const Layout = ({ page }: LayoutProps): JSX.Element => {
                 </div>
               </main>
               <CardStaticMUI />
+            </main>
+            <main className="min-h-screen bg-gray-50 p-[2rem]">
+              <div className="grid grid-cols-2 gap-[1rem] max-w-[40rem]">
+                {/* Default */}
+                <Checkbox label="{Checkbox label}" name="c1" checked={false} onChange={() => {}} />
+
+                {/* Selected (right column style with selected tint) */}
+                <Checkbox
+                  label="{Checkbox label}"
+                  name="c2"
+                  checked
+                  emphasizeSelected
+                  onChange={() => {}}
+                />
+
+                {/* Hover (real hover handled by CSS) */}
+                <Checkbox label="{Checkbox label}" name="c3" />
+
+                {/* Selected (tile emphasis) */}
+                <Checkbox
+                  label="{Checkbox label}"
+                  name="c4"
+                  checked={valA}
+                  emphasizeSelected
+                  onChange={setValA}
+                />
+
+                {/* Focused */}
+                <div className="p-[0.25rem]">
+                  <Checkbox label="{Checkbox label}" name="c5" />
+                </div>
+
+                {/* Focused + Selected */}
+                <div className="p-[0.25rem]">
+                  <Checkbox label="{Checkbox label}" name="c6" checked emphasizeSelected />
+                </div>
+
+                {/* Disabled */}
+                <Checkbox label="{Checkbox label}" name="c7" disabled />
+
+                {/* Disabled selected */}
+                <Checkbox label="{Checkbox label}" name="c8" checked disabled emphasizeSelected />
+              </div>
+
+              <div className="mt-[2rem]">
+                <h2 className="mb-[1rem] font-medium text-text-primary">Interactive group</h2>
+                <Checkbox
+                  label="Left label"
+                  name="grpA"
+                  checked={group.a}
+                  onChange={(v) => setGroup((s) => ({ ...s, a: v }))}
+                  position="left"
+                />
+                <Checkbox
+                  label="Right label"
+                  name="grpB"
+                  checked={group.b}
+                  onChange={(v) => setGroup((s) => ({ ...s, b: v }))}
+                  position="right"
+                  emphasizeSelected
+                  className="ml-[1rem]"
+                />
+              </div>
             </main>
             {/* <footer>
               <div id="footer">
