@@ -4,7 +4,7 @@ import { Form } from '@sitecore-content-sdk/nextjs';
 // end of built-in components
 
 // Components imported from the app itself
-
+import * as CardStatic from 'src/components/TestFolder/CardStatic';
 
 
 // Components must be registered within the map to match the string key with component name in Sitecore
@@ -12,6 +12,7 @@ export const componentMap = new Map<string, NextjsContentSdkComponent>([
   ['BYOCWrapper', BYOCWrapper],
   ['FEaaSWrapper', FEaaSWrapper],
   ['Form', Form],
+  ['CardStatic', CardStatic],
 ]);
 
 export default componentMap;

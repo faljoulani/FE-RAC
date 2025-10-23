@@ -3,10 +3,22 @@
 import { combineImportEntries, defaultImportEntries } from '@sitecore-content-sdk/nextjs/codegen';
 // end of built-in imports
 
-
+import React from 'react';
+import CardStaticUI from 'src/UI/Components/TestComponents/CardStaticUI';
 
 const importMap = [
-
+  {
+    module: 'react',
+    exports: [
+      { name: 'default', value: React },
+    ]
+  },
+  {
+    module: 'src/UI/Components/TestComponents/CardStaticUI',
+    exports: [
+      { name: 'default', value: CardStaticUI },
+    ]
+  }
 ];
 
 export default combineImportEntries(defaultImportEntries, importMap);

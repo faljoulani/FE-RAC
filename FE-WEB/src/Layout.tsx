@@ -1,12 +1,12 @@
 /**
  * This Layout is needed for Starter Kit.
  */
-import React, { JSX } from 'react';
+import React, { JSX, useState } from 'react';
 import Head from 'next/head';
-import { Field, DesignLibrary, Page } from '@sitecore-content-sdk/nextjs';
+import { Field, DesignLibrary, Page, Placeholder } from '@sitecore-content-sdk/nextjs';
 import Scripts from 'src/Scripts';
-import CardStatic from './UI/Components/TestComponents/Test';
-import { CardStaticMUI } from './UI/Components/TestComponents/MaterialTest';
+import { CardStaticMUI } from './UI/Components/TestComponents/CardStaticMUI';
+import RadioButton from './UI/Components/Atoms/RadioButton';
 
 interface LayoutProps {
   page: Page;
@@ -23,6 +23,7 @@ const Layout = ({ page }: LayoutProps): JSX.Element => {
   const fields = route?.fields as RouteFields;
   const mainClassPageEditing = mode.isEditing ? 'editing-mode' : 'prod-mode';
   const importMapDynamic = () => import('.sitecore/import-map');
+  const [val, setVal] = useState('b');
 
   return (
     <>
@@ -45,10 +46,94 @@ const Layout = ({ page }: LayoutProps): JSX.Element => {
               </div>
             </header> */}
             <main>
-              {/* <div id="content">
+              <div id="content">
                 {route && <Placeholder name="headless-main" rendering={route} />}
-              </div> */}
-              <CardStatic />
+              </div>
+
+              <main className="min-h-screen bg-gray-50 p-[2rem]">
+                <div className="grid grid-cols-2 gap-[1rem] max-w-[40rem]">
+                  {/* Default */}
+                  <RadioButton
+                    label="{Radio label}"
+                    name="r1"
+                    value="a"
+                    checked={false}
+                    onChange={() => {}}
+                  />
+
+                  {/* Selected (right column style with selected tint) */}
+                  <RadioButton
+                    label="{Radio label}"
+                    name="r2"
+                    value="b"
+                    checked
+                    emphasizeSelected
+                    onChange={() => {}}
+                  />
+
+                  {/* Hover (simulate by instruction text; real hover handled by CSS) */}
+                  <RadioButton label="{Radio label}" name="r3" value="c" />
+
+                  <RadioButton
+                    label="{Radio label}"
+                    name="r4"
+                    value="d"
+                    checked
+                    emphasizeSelected
+                  />
+
+                  {/* Focused */}
+                  <div className="p-[0.25rem]">
+                    <RadioButton label="{Radio label}" name="r5" value="e" />
+                  </div>
+
+                  {/* Focused + Selected */}
+                  <div className="p-[0.25rem]">
+                    <RadioButton
+                      label="{Radio label}"
+                      name="r6"
+                      value="f"
+                      checked
+                      emphasizeSelected
+                    />
+                  </div>
+
+                  {/* Disabled */}
+                  <RadioButton label="{Radio label}" name="r7" value="g" disabled />
+
+                  {/* Disabled selected */}
+                  <RadioButton
+                    label="{Radio label}"
+                    name="r8"
+                    value="h"
+                    checked
+                    disabled
+                    emphasizeSelected
+                  />
+                </div>
+
+                <div className="mt-[2rem]">
+                  <h2 className="mb-[1rem] font-medium text-text-primary">Interactive group</h2>
+                  <RadioButton
+                    label="Left label"
+                    name="choose"
+                    value="a"
+                    checked={val === 'a'}
+                    onChange={setVal}
+                    position="left"
+                  />
+                  <RadioButton
+                    label="Right label"
+                    name="choose"
+                    value="b"
+                    checked={val === 'b'}
+                    onChange={setVal}
+                    position="right"
+                    emphasizeSelected
+                    className="ml-[1rem]"
+                  />
+                </div>
+              </main>
               <CardStaticMUI />
             </main>
             {/* <footer>
