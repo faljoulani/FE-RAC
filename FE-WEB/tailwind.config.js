@@ -6,18 +6,33 @@ module.exports = {
     './app/**/*.{js,jsx,ts,tsx,mdx}',
     './src/**/*.{js,jsx,ts,tsx,mdx}',
   ],
+  // tailwind.config.js
+  // safelist: ['bg-surface-error', 'bg-surface-warning', 'bg-surface-info', 'bg-surface-success'],
+
   theme: {
     extend: {
+      fontFamily: {
+        frutiger: ['"Frutiger LT Arabic"', 'system-ui', 'sans-serif'],
+      },
       colors: {
+        statusText: {
+          error: '#982314',
+          warning: '#8E3400',
+          info: '#045978',
+          success: '#035E4C',
+        },
+        surface: {
+          error: 'rgb(var(--Colors-Surface-Error) / <alpha-value>)',
+          warning: 'rgb(var(--Colors-Surface-Warning) / <alpha-value>)',
+          info: 'rgb(var(--Colors-Surface-Info) / <alpha-value>)',
+          success: 'rgb(var(--Colors-Surface-Success) / <alpha-value>)',
+        },
         tertiary_press: '#E4E2DF',
         tertiary_hover: '#F2F0EE',
         tertiary_action: '#3B3D3C',
         border_focus: '#0B2741',
         tertiary_default: '#A6A29F',
         tertiary_hover_2: '#666765',
-        // press bg wheSn NOT selected
-        // press bg when NOT selected
-        // press bg when NOT selected
 
         text: {
           primary: '#303231',
@@ -26,11 +41,22 @@ module.exports = {
         icon: {
           secondary: '#1F619B',
           secondary_hover: '#164772',
-          tertiary_press: '#E4E2DF',
           secondary_action_disabled: '#CDC9C5',
+          // Added for success dot bg (spec mentions "Icon-Success")
+          success: '#00B08B',
         },
 
-        // Ocean (blue)
+        // NEW: surfaces for the badge backgrounds
+
+        // NEW: status dot fills
+        status: {
+          error: '#F93822',
+          warning: '#FF5E00',
+          info: '#00A9E0',
+          success: '#00B08B', // same as icon.success
+        },
+
+        // (your existing palettes)
         ocean: {
           800: '#0b2741',
           700: '#164772',
@@ -42,8 +68,6 @@ module.exports = {
           100: '#d0e1f0',
           50: '#edf4fb',
         },
-
-        // Indigo (avoid collision with Tailwind's default indigo)
         indigoBrand: {
           600: '#502c84',
           500: '#654593',
@@ -52,8 +76,6 @@ module.exports = {
           100: '#d3cae0',
           50: '#f5f2f8',
         },
-
-        // Grayscale (avoid collision with gray/neutral)
         grayScale: {
           900: '#303030',
           800: '#484848',
@@ -67,8 +89,6 @@ module.exports = {
           50: '#fbf9f9',
           0: '#ffffff',
         },
-
-        // Error (reds) — replace hexes if your tokens differ
         error: {
           500: '#e23a14',
           400: '#f38282',
@@ -77,8 +97,6 @@ module.exports = {
           100: '#f1d4d4',
           50: '#fdebe9',
         },
-
-        // Warning (oranges)
         warning: {
           600: '#8a3400',
           500: '#c9510b',
@@ -89,8 +107,6 @@ module.exports = {
           50: '#ffe6e6',
         },
       },
-
-      // Named gradients
       backgroundImage: {
         'gradient-ocean': 'linear-gradient(180deg, #2574bb 0%, #164772 60%, #0b2741 100%)',
         'gradient-indigo': 'linear-gradient(180deg, #654593 0%, #7f65a5 60%, #502c84 100%)',

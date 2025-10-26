@@ -1,7 +1,40 @@
 /* src/assets/main.css */
+@import url('https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;700&display=swap');
+@import url('https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css');
+
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
 
-@import url('https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;700&display=swap');
-@import url('https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css');
+/* ==== BG SURFACE TOKENS (RGB triplets for alpha support) ==== */
+:root {
+  --Colors-Surface-Error: 254 235 233; /* #FEEBE9 */
+  --Colors-Surface-Warning: 255 239 230; /* #FFEFE6 */
+  --Colors-Surface-Info: 230 246 252; /* #E6F6FC */
+  --Colors-Surface-Success: 230 247 243; /* #E6F7F3 */
+}
+
+/* OPTIONAL: exact bg helpers if you ever need raw var() instead of Tailwind's rgb() */
+/* Usage: class="bg-surface-error-exact" */
+@layer utilities {
+  .bg-surface-error-exact {
+    background-color: var(--Colors-Surface-Error-hex, #feebe9);
+  }
+  .bg-surface-warning-exact {
+    background-color: var(--Colors-Surface-Warning-hex, #ffefe6);
+  }
+  .bg-surface-info-exact {
+    background-color: var(--Colors-Surface-Info-hex, #e6f6fc);
+  }
+  .bg-surface-success-exact {
+    background-color: var(--Colors-Surface-Success-hex, #e6f7f3);
+  }
+}
+
+/* Hex fallbacks for the *-exact helpers above */
+:root {
+  --Colors-Surface-Error-hex: #18a785;
+  --Colors-Surface-Warning-hex: #18a785;
+  --Colors-Surface-Info-hex: #18a785;
+  --Colors-Surface-Success-hex: #18a785;
+}

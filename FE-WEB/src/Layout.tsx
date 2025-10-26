@@ -8,6 +8,9 @@ import Scripts from 'src/Scripts';
 import { CardStaticMUI } from './UI/Components/TestComponents/CardStaticMUI';
 import RadioButton from './UI/Components/Atoms/RadioButton';
 import Checkbox from './UI/Components/Atoms/CheckBox';
+import { StatusDot } from './UI/Components/Atoms/StatusDot';
+import { Badge } from '@mui/material';
+import { ArcBadge } from './UI/Components/Atoms/Badge';
 
 interface LayoutProps {
   page: Page;
@@ -55,6 +58,27 @@ const Layout = ({ page }: LayoutProps): JSX.Element => {
               </div>
 
               <main className="min-h-screen bg-gray-50 p-[2rem]">
+                <div className="flex flex-col gap-3">
+                  <div className="flex items-center gap-2">
+                    <StatusDot variant="error" />
+                    <ArcBadge tone="error">XXX</ArcBadge>
+                  </div>
+
+                  <div className="flex items-center gap-2">
+                    <StatusDot variant="warning" />
+                    <ArcBadge tone="warning">XXX</ArcBadge>
+                  </div>
+
+                  <div className="flex items-center gap-2">
+                    <StatusDot variant="info" />
+                    <ArcBadge tone="info">XXX</ArcBadge>
+                  </div>
+
+                  <div className="flex items-center gap-2">
+                    <StatusDot variant="success" />
+                    <ArcBadge tone="success">XXX</ArcBadge>
+                  </div>
+                </div>
                 <div className="grid grid-cols-2 gap-[1rem] max-w-[40rem]">
                   {/* Default */}
                   <RadioButton
