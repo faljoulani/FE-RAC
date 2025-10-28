@@ -11,7 +11,10 @@ import Checkbox from './UI/Components/Atoms/CheckBox';
 import { StatusDot } from './UI/Components/Atoms/StatusDot';
 import { Badge } from '@mui/material';
 import { ArcBadge } from './UI/Components/Atoms/Badge';
-
+import { ActionBadge } from './UI/Components/Atoms/ActionBadge';
+import iconBadge from '../src/assets/icons/cd.svg';
+import { InfoChip } from './UI/Components/Atoms/InfoChip';
+import { ButtonInfoChip } from './UI/Components/Atoms/ButtonInfoChip';
 interface LayoutProps {
   page: Page;
 }
@@ -56,7 +59,6 @@ const Layout = ({ page }: LayoutProps): JSX.Element => {
               <div id="content">
                 {route && <Placeholder name="headless-main" rendering={route} />}
               </div>
-
               <main className="min-h-screen bg-gray-50 p-[2rem]">
                 <div className="flex flex-col gap-3">
                   <div className="flex items-center gap-2">
@@ -79,6 +81,10 @@ const Layout = ({ page }: LayoutProps): JSX.Element => {
                     <ArcBadge tone="success">XXX</ArcBadge>
                   </div>
                 </div>
+                <ActionBadge text="XXX" size="small" />
+                <ActionBadge text="XXX" size="medium" />
+                <ActionBadge text="XXX" size="large" />
+
                 <div className="grid grid-cols-2 gap-[1rem] max-w-[40rem]">
                   {/* Default */}
                   <RadioButton
@@ -162,8 +168,41 @@ const Layout = ({ page }: LayoutProps): JSX.Element => {
                   />
                 </div>
               </main>
+              <ActionBadge text="XXX" size="small" variant="invert" />
+              <ActionBadge text="XXX" size="medium" variant="invert" />
+              <ActionBadge text="XXX" size="large" variant="invert" />
               <CardStaticMUI />
+              <ActionBadge text="Default" />
+              <ActionBadge text="Invert" variant="invert" />
+              <ActionBadge text="Error" variant="error" />
+              <ActionBadge text="Info" variant="info" />
+              <ActionBadge text="Warn" variant="warning" />
             </main>
+            <div className="space-y-3">
+              <InfoChip label="(Chips label)" />
+              <InfoChip label="(Chips label)" showArrow />
+              <InfoChip label="(Chips label)" disabled />
+              <main className="min-h-dvh p-6">
+                <div className="flex flex-wrap items-center gap-3">
+                  <ButtonInfoChip
+                    label="(Chips label)"
+                    onClick={() => console.log('Chip clicked')}
+                  />
+
+                  <ButtonInfoChip
+                    label="(No arrow)"
+                    showArrow={false}
+                    onClick={() => console.log('No arrow clicked')}
+                  />
+
+                  <ButtonInfoChip
+                    label="(Disabled)"
+                    disabled
+                    onClick={() => console.log('Should not fire')}
+                  />
+                </div>
+              </main>
+            </div>
             <main className="min-h-screen bg-gray-50 p-[2rem]">
               <div className="grid grid-cols-2 gap-[1rem] max-w-[40rem]">
                 {/* Default */}
