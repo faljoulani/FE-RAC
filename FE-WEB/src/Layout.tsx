@@ -9,10 +9,8 @@ import { CardStaticMUI } from './UI/Components/TestComponents/CardStaticMUI';
 import RadioButton from './UI/Components/Atoms/RadioButton';
 import Checkbox from './UI/Components/Atoms/CheckBox';
 import { StatusDot } from './UI/Components/Atoms/StatusDot';
-import { Badge } from '@mui/material';
 import { ArcBadge } from './UI/Components/Atoms/Badge';
 import { ActionBadge } from './UI/Components/Atoms/ActionBadge';
-import iconBadge from '../src/assets/icons/cd.svg';
 import { InfoChip } from './UI/Components/Atoms/InfoChip';
 import { ButtonInfoChip } from './UI/Components/Atoms/ButtonInfoChip';
 interface LayoutProps {
