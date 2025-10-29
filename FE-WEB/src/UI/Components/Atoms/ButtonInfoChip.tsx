@@ -26,22 +26,32 @@ export function ButtonInfoChip({
         'border bg-grayScale-0 border-grayScale-300 enabled:border-ocean-600 disabled:border-grayScale-300',
         'font-frutiger text-[14px] leading-6 font-normal text-text-primary',
         'transition-all duration-150 ease-out',
-        // Hover border + colors (enabled only)
+
+        // Hover (enabled): border -> #164772 (2px)
         'enabled:hover:border-2 enabled:hover:border-[var(--Colors-Border-Action-Secondary-Hover,#164772)]',
-        // Focus ring
-        'focus:outline-none focus-visible:ring-2 focus-visible:ring-ocean-600/40 focus-visible:ring-offset-2',
-        // Disabled visuals
+
+        // Active (enabled): border -> #0B2741 (2px)
+        'enabled:active:border-2 enabled:active:border-[var(--Colors-Border-Action-Secondary-Pressed,#0B2741)]',
+
+        // Focus-visible (keyboard)
+        'focus:outline-none',
+        'focus-visible:border-2 focus-visible:border-[var(--Colors-Border-Action-Secondary-Hover,#164772)]',
+        'focus-visible:ring-2 focus-visible:ring-ocean-600/40 focus-visible:ring-offset-2',
+
+        // Disabled
         disabled ? 'opacity-60 cursor-not-allowed' : 'cursor-pointer',
         className,
       ].join(' ')}
     >
-      {/* Leading icon — use fill-current and drive via text color */}
+      {/* Leading icon */}
       <span
         className={[
           'flex h-5 w-5 items-center justify-center',
-          'text-icon-secondary', // base color
-          'group-[&:not(:disabled)]:hover:text-[#164772]', // hover = #164772
-          'group-[&:disabled]:text-icon-secondary_action_disabled', // disabled token
+          'text-icon-secondary', // base
+          'group-hover:text-icon-secondary_hover', // hover -> #164772
+          'group-active:text-icon-secondary_pressed', // active -> #0B2741
+          'group-focus-visible:text-icon-secondary_hover', // focus -> #164772
+          'group-disabled:text-icon-secondary_action_disabled',
         ].join(' ')}
       >
         <svg
@@ -56,16 +66,28 @@ export function ButtonInfoChip({
         </svg>
       </span>
 
-      {/* Label — hover to #303231 when enabled */}
-      <span className="select-none group-[&:not(:disabled)]:hover:text-[#303231]">{label}</span>
+      {/* Label */}
+      <span
+        className={[
+          'select-none',
+          // hover/active/focus text -> #303231
+          'group-hover:text-text-primary',
+          'group-active:text-text-primary',
+          'group-focus-visible:text-text-primary',
+        ].join(' ')}
+      >
+        {label}
+      </span>
 
       {showArrow && (
         <span
           className={[
             'flex h-5 w-5 items-center justify-center',
-            'text-icon-secondary', // base arrow color
-            'group-[&:not(:disabled)]:hover:text-[#164772]', // hover = #164772
-            'group-[&:disabled]:text-icon-secondary_action_disabled',
+            'text-icon-secondary', // base
+            'group-hover:text-icon-secondary_hover', // hover -> #164772
+            'group-active:text-icon-secondary_pressed', // active -> #0B2741
+            'group-focus-visible:text-icon-secondary_hover',
+            'group-disabled:text-icon-secondary_action_disabled',
           ].join(' ')}
         >
           <svg

@@ -26,18 +26,21 @@ module.exports = {
           secondary_hover: '#164772',
           secondary_action_disabled: '#CDC9C5',
           success: '#00B08B',
+          /** ✅ New pressed token for icons */
+          secondary_pressed: '#0B2741',
         },
         status: { error: '#F93822', warning: '#FF5E00', info: '#00A9E0', success: '#00B08B' },
 
-        // ✅ New semantic token you asked for (maps to your CSS var, falls back to #164772)
+        /** ✅ Border semantic tokens */
         borderAction: {
-          // use this when you don’t need alpha (borders, fills, strokes)
           secondary_hover: 'var(--Colors-Border-Action-Secondary-Hover, #164772)',
+          /** pressed falls back to #0B2741 */
+          secondary_pressed: 'var(--Colors-Border-Action-Secondary-Pressed, #0B2741)',
         },
 
         // existing palettes…
         ocean: {
-          800: '#0b2741',
+          800: '#0b2741', // ✅ pressed color
           700: '#164772',
           600: '#1f619b',
           500: '#2574bb',
