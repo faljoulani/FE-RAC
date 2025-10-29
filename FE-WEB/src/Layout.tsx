@@ -13,6 +13,7 @@ import { ArcBadge } from './UI/Components/Atoms/Badge';
 import { ActionBadge } from './UI/Components/Atoms/ActionBadge';
 import { InfoChip } from './UI/Components/Atoms/InfoChip';
 import { ButtonInfoChip } from './UI/Components/Atoms/ButtonInfoChip';
+import Pagination from './UI/Components/Atoms/Pagination';
 interface LayoutProps {
   page: Page;
 }
@@ -32,6 +33,8 @@ const Layout = ({ page }: LayoutProps): JSX.Element => {
 
   const [valA, setValA] = useState<boolean>(true); // for the “selected tiles”
   const [group, setGroup] = useState<{ a: boolean; b: boolean }>({ a: false, b: true });
+  const [pageNumbers, setPage] = React.useState(1);
+  const total = 10;
 
   return (
     <>
@@ -261,6 +264,14 @@ const Layout = ({ page }: LayoutProps): JSX.Element => {
                   position="right"
                   emphasizeSelected
                   className="ml-[1rem]"
+                />
+              </div>
+              <div className="w-full flex justify-center">
+                <Pagination
+                  totalPages={total}
+                  currentPage={pageNumbers}
+                  onPageChange={setPage}
+                  siblingCount={1} // set 0 or 2 depending on density you want
                 />
               </div>
             </main>
