@@ -4,6 +4,8 @@ import { Form } from '@sitecore-content-sdk/nextjs';
 // end of built-in components
 
 // Components imported from the app itself
+import * as TermsOfUse from 'src/components/TestFolder/TermsOfUse';
+import * as PrivacyPolicy from 'src/components/TestFolder/PrivacyPolicy';
 import * as CardStatic from 'src/components/TestFolder/CardStatic';
 
 
@@ -12,6 +14,8 @@ export const componentMap = new Map<string, NextjsContentSdkComponent>([
   ['BYOCWrapper', BYOCWrapper],
   ['FEaaSWrapper', FEaaSWrapper],
   ['Form', Form],
+  ['TermsOfUse', TermsOfUse],
+  ['PrivacyPolicy', PrivacyPolicy],
   ['CardStatic', CardStatic],
 ]);
 
