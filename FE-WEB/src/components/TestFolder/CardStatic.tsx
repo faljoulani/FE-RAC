@@ -1,18 +1,44 @@
 import React from 'react';
 import CardStaticUI from 'src/UI/Components/TestComponents/CardStaticUI';
 
-const CardStatic = (props: any) => {
-  console.log('props', props);
+type Field<T = string> = { value: T };
+
+type ImageValue = {
+  src: string;
+  alt?: string;
+  width?: number;
+  height?: number;
+};
+
+type CardStaticProps = {
+  fields: {
+    Image: Field<ImageValue>;
+    Title: Field<string>;
+    Description: Field<string>;
+    GetStartedLink: Field<string>; // label text
+    LearnMoreLink: Field<string>; // label text
+  };
+};
+
+const CardStatic: React.FC<CardStaticProps> = ({ fields }) => {
+  const imageSrc = fields?.Image?.value?.src ?? '';
+  const imageAlt =
+    fields?.Image?.value?.alt ?? 'A calm, minimal workspace with a plant and a laptop';
+  const title = fields?.Title?.value ?? '';
+  const subtitle = fields?.Description?.value ?? '';
+  const primaryLabel = fields?.GetStartedLink?.value ?? 'Get Started';
+  const secondaryLabel = fields?.LearnMoreLink?.value ?? 'Learn More';
+
   return (
     <div>
       <CardStaticUI
-        imageSrc={props?.fields?.Image?.value?.src}
-        imageAlt="A calm, minimal workspace with a plant and a laptop"
-        title={props?.fields?.Title?.value}
-        subtitle={props?.fields?.Description?.value}
-        primaryLabel={props?.fields?.GetStartedLink.value}
+        imageSrc={imageSrc}
+        imageAlt={imageAlt}
+        title={title}
+        subtitle={subtitle}
+        primaryLabel={primaryLabel}
         primaryHref="/get-started"
-        secondaryLabel={props?.fields?.LearnMoreLink.value}
+        secondaryLabel={secondaryLabel}
         secondaryHref="/learn-more"
       />
     </div>
