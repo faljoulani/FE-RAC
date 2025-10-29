@@ -6,59 +6,41 @@ module.exports = {
     './app/**/*.{js,jsx,ts,tsx,mdx}',
     './src/**/*.{js,jsx,ts,tsx,mdx}',
   ],
-  // tailwind.config.js
-  // safelist: ['bg-surface-error', 'bg-surface-warning', 'bg-surface-info', 'bg-surface-success'],
-
   theme: {
     extend: {
       fontFamily: {
         frutiger: ['"Frutiger LT Arabic"', 'system-ui', 'sans-serif'],
       },
       colors: {
-        statusText: {
-          error: '#982314',
-          warning: '#8E3400',
-          info: '#045978',
-          success: '#035E4C',
-        },
+        // existing…
+        statusText: { error: '#982314', warning: '#8E3400', info: '#045978', success: '#035E4C' },
         surface: {
           error: 'rgb(var(--Colors-Surface-Error) / <alpha-value>)',
           warning: 'rgb(var(--Colors-Surface-Warning) / <alpha-value>)',
           info: 'rgb(var(--Colors-Surface-Info) / <alpha-value>)',
           success: 'rgb(var(--Colors-Surface-Success) / <alpha-value>)',
         },
-        tertiary_press: '#E4E2DF',
-        tertiary_hover: '#F2F0EE',
-        tertiary_action: '#3B3D3C',
-        border_focus: '#0B2741',
-        tertiary_default: '#A6A29F',
-        tertiary_hover_2: '#666765',
-
-        text: {
-          primary: '#303231',
-          secondary: '#4E504F',
-        },
+        text: { primary: '#303231', secondary: '#4E504F' },
         icon: {
           secondary: '#1F619B',
           secondary_hover: '#164772',
           secondary_action_disabled: '#CDC9C5',
-          // Added for success dot bg (spec mentions "Icon-Success")
           success: '#00B08B',
+          /** ✅ New pressed token for icons */
+          secondary_pressed: '#0B2741',
+        },
+        status: { error: '#F93822', warning: '#FF5E00', info: '#00A9E0', success: '#00B08B' },
+
+        /** ✅ Border semantic tokens */
+        borderAction: {
+          secondary_hover: 'var(--Colors-Border-Action-Secondary-Hover, #164772)',
+          /** pressed falls back to #0B2741 */
+          secondary_pressed: 'var(--Colors-Border-Action-Secondary-Pressed, #0B2741)',
         },
 
-        // NEW: surfaces for the badge backgrounds
-
-        // NEW: status dot fills
-        status: {
-          error: '#F93822',
-          warning: '#FF5E00',
-          info: '#00A9E0',
-          success: '#00B08B', // same as icon.success
-        },
-
-        // (your existing palettes)
+        // existing palettes…
         ocean: {
-          800: '#0b2741',
+          800: '#0b2741', // ✅ pressed color
           700: '#164772',
           600: '#1f619b',
           500: '#2574bb',
