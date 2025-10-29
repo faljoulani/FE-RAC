@@ -12,7 +12,19 @@ module.exports = {
         frutiger: ['"Frutiger LT Arabic"', 'system-ui', 'sans-serif'],
       },
       colors: {
-        // existing…
+        // tailwind.config.js (inside theme.extend.colors)
+        borderAction: {
+          secondary_hover: 'var(--Colors-Border-Action-Secondary-Hover, #164772)',
+          secondary_pressed: 'var(--Colors-Border-Action-Secondary-Pressed, #0B2741)',
+          /** ✅ default for focus on selected */
+          secondary_default: 'var(--Colors-Border-Action-Secondary-Default, #1F619B)',
+        },
+
+        /** ✅ Surface tokens for selected hover/press backgrounds */
+        surfaceAction: {
+          secondary_hover: 'var(--Colors-Surface-Action-Secondary-Hover, #D0E1F0)', // = ocean.100
+          secondary_pressed: 'var(--Colors-Surface-Action-Secondary-Press, #A6C6E3)', // = ocean.200
+        },
         statusText: { error: '#982314', warning: '#8E3400', info: '#045978', success: '#035E4C' },
         surface: {
           error: 'rgb(var(--Colors-Surface-Error) / <alpha-value>)',
@@ -26,21 +38,17 @@ module.exports = {
           secondary_hover: '#164772',
           secondary_action_disabled: '#CDC9C5',
           success: '#00B08B',
-          /** ✅ New pressed token for icons */
           secondary_pressed: '#0B2741',
         },
         status: { error: '#F93822', warning: '#FF5E00', info: '#00A9E0', success: '#00B08B' },
-
-        /** ✅ Border semantic tokens */
         borderAction: {
           secondary_hover: 'var(--Colors-Border-Action-Secondary-Hover, #164772)',
-          /** pressed falls back to #0B2741 */
           secondary_pressed: 'var(--Colors-Border-Action-Secondary-Pressed, #0B2741)',
         },
 
-        // existing palettes…
+        // 🌊 Existing palettes…
         ocean: {
-          800: '#0b2741', // ✅ pressed color
+          800: '#0b2741', // pressed
           700: '#164772',
           600: '#1f619b',
           500: '#2574bb',
@@ -88,7 +96,15 @@ module.exports = {
           100: '#ffbd96',
           50: '#ffe6e6',
         },
+
+        /** ✅ Pagination color variants */
+        pagination: {
+          hover_bg: '#F2F0EE',
+          press_bg: '#E4E2DF',
+          focus_bg: '#0B2741',
+        },
       },
+
       backgroundImage: {
         'gradient-ocean': 'linear-gradient(180deg, #2574bb 0%, #164772 60%, #0b2741 100%)',
         'gradient-indigo': 'linear-gradient(180deg, #654593 0%, #7f65a5 60%, #502c84 100%)',

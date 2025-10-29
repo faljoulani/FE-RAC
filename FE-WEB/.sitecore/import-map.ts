@@ -4,6 +4,8 @@ import { combineImportEntries, defaultImportEntries } from '@sitecore-content-sd
 // end of built-in imports
 
 import React from 'react';
+import TermsOfUseHeader from 'src/UI/Components/TestComponents/Terms';
+import PrivacyPolicyHeader from 'src/UI/Components/TestComponents/Privacy';
 import CardStaticUI from 'src/UI/Components/TestComponents/CardStaticUI';
 
 const importMap = [
@@ -11,6 +13,18 @@ const importMap = [
     module: 'react',
     exports: [
       { name: 'default', value: React },
+    ]
+  },
+  {
+    module: 'src/UI/Components/TestComponents/Terms',
+    exports: [
+      { name: 'default', value: TermsOfUseHeader },
+    ]
+  },
+  {
+    module: 'src/UI/Components/TestComponents/Privacy',
+    exports: [
+      { name: 'default', value: PrivacyPolicyHeader },
     ]
   },
   {
