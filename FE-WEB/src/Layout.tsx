@@ -14,6 +14,7 @@ import { ActionBadge } from './UI/Components/Atoms/ActionBadge';
 import { InfoChip } from './UI/Components/Atoms/InfoChip';
 import { ButtonInfoChip } from './UI/Components/Atoms/ButtonInfoChip';
 import Pagination from './UI/Components/Atoms/Pagination';
+import IndicatorsPanel from './UI/Components/Atoms/IndicatorsPanel/IndicatorsPanel';
 interface LayoutProps {
   page: Page;
 }
@@ -35,6 +36,7 @@ const Layout = ({ page }: LayoutProps): JSX.Element => {
   const [group, setGroup] = useState<{ a: boolean; b: boolean }>({ a: false, b: true });
   const [pageNumbers, setPage] = React.useState(1);
   const total = 10;
+  // loader state is derived inside the IndicatorsPanel composition when needed
 
   return (
     <>
@@ -273,6 +275,16 @@ const Layout = ({ page }: LayoutProps): JSX.Element => {
                   onPageChange={setPage}
                   siblingCount={1} // set 0 or 2 depending on density you want
                 />
+              </div>
+              <div className="w-full flex flex-col items-center justify-center mt-4">
+                {/* IndicatorsPanel: composed demo (dots + loader) */}
+                <div className="mb-3">
+                  <IndicatorsPanel
+                    total={5}
+                    current={Math.max(0, pageNumbers - 1)}
+                    onIndicatorClick={(p: number) => setPage(p + 1)}
+                  />
+                </div>
               </div>
             </main>
             {/* <footer>
