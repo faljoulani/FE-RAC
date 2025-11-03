@@ -15,6 +15,11 @@ import { InfoChip } from './UI/Components/Atoms/InfoChip';
 import { ButtonInfoChip } from './UI/Components/Atoms/ButtonInfoChip';
 import Pagination from './UI/Components/Atoms/Pagination';
 import IndicatorsPanel from './UI/Components/Atoms/IndicatorsPanel/IndicatorsPanel';
+import TabItem from './UI/Components/Atoms/TabItem/TabItem';
+
+// ✅ Use Tabs from the Tabs folder (not TabItem)
+import Tabs, { Tab } from './UI/Components/Atoms/TabItem/Tabs';
+
 interface LayoutProps {
   page: Page;
 }
@@ -24,6 +29,28 @@ interface RouteFields {
   Title?: Field;
 }
 
+/** Simple demo block for Tabs */
+function DemoTabsBlock() {
+  const tabItems: Tab[] = [
+    { key: 'home', label: 'Home' },
+    { key: 'profile', label: 'Profile', direction: 'row' },
+    { key: 'disabled', label: 'Disabled', disabled: true },
+    { key: 'settings', label: 'Settings' },
+  ];
+  const [index, setIndex] = React.useState(0);
+
+  return (
+    <div className="w-full max-w-5xl mt-6">
+      <h2 className="mb-3 text-text-primary font-medium">Tabs – Switcher Demo</h2>
+      <Tabs items={tabItems} value={index} onChange={setIndex} direction="row" activateOnFocus />
+      <div className="mt-2 text-xs text-text-secondary">
+        Try keyboard: <kbd>←</kbd>/<kbd>→</kbd>, <kbd>Home</kbd>, <kbd>End</kbd>. Hover/press/focus
+        match your tokenized styles. Disabled tab is skipped.
+      </div>
+    </div>
+  );
+}
+
 const Layout = ({ page }: LayoutProps): JSX.Element => {
   const { layout, mode } = page;
   const { route } = layout.sitecore;
@@ -31,19 +58,17 @@ const Layout = ({ page }: LayoutProps): JSX.Element => {
   const mainClassPageEditing = mode.isEditing ? 'editing-mode' : 'prod-mode';
   const importMapDynamic = () => import('.sitecore/import-map');
   const [val, setVal] = useState<string>('b'); // for the “selected tiles”
-
   const [valA, setValA] = useState<boolean>(true); // for the “selected tiles”
   const [group, setGroup] = useState<{ a: boolean; b: boolean }>({ a: false, b: true });
   const [pageNumbers, setPage] = React.useState(1);
   const total = 10;
-  // loader state is derived inside the IndicatorsPanel composition when needed
 
   return (
     <>
       <Scripts />
       {/* <SitecoreStyles layoutData={layout} /> */}
       <Head>
-        <title>{fields?.Title?.value?.toString() || 'Page'}</title>
+        <title>{(fields?.Title?.value as string) || 'Page'}</title>
         <link rel="icon" href="/favicon.ico" />
       </Head>
 
@@ -53,15 +78,11 @@ const Layout = ({ page }: LayoutProps): JSX.Element => {
           <DesignLibrary loadImportMap={importMapDynamic} />
         ) : (
           <>
-            {/* <header>
-              <div id="header">
-                {route && <Placeholder name="headless-header" rendering={route} />}
-              </div>
-            </header> */}
             <main>
               <div id="content">
                 {route && <Placeholder name="headless-main" rendering={route} />}
               </div>
+
               <main className="min-h-screen bg-gray-50 p-[2rem]">
                 <div className="flex flex-col gap-3">
                   <div className="flex items-center gap-2">
@@ -84,6 +105,7 @@ const Layout = ({ page }: LayoutProps): JSX.Element => {
                     <ArcBadge tone="success">XXX</ArcBadge>
                   </div>
                 </div>
+
                 <ActionBadge text="XXX" size="small" />
                 <ActionBadge text="XXX" size="medium" />
                 <ActionBadge text="XXX" size="large" />
@@ -98,7 +120,7 @@ const Layout = ({ page }: LayoutProps): JSX.Element => {
                     onChange={() => {}}
                   />
 
-                  {/* Selected (right column style with selected tint) */}
+                  {/* Selected */}
                   <RadioButton
                     label="{Radio label}"
                     name="r2"
@@ -108,7 +130,7 @@ const Layout = ({ page }: LayoutProps): JSX.Element => {
                     onChange={() => {}}
                   />
 
-                  {/* Hover (simulate by instruction text; real hover handled by CSS) */}
+                  {/* Hover */}
                   <RadioButton label="{Radio label}" name="r3" value="c" />
 
                   <RadioButton
@@ -171,6 +193,7 @@ const Layout = ({ page }: LayoutProps): JSX.Element => {
                   />
                 </div>
               </main>
+
               <ActionBadge text="XXX" size="small" variant="invert" />
               <ActionBadge text="XXX" size="medium" variant="invert" />
               <ActionBadge text="XXX" size="large" variant="invert" />
@@ -181,6 +204,7 @@ const Layout = ({ page }: LayoutProps): JSX.Element => {
               <ActionBadge text="Info" variant="info" />
               <ActionBadge text="Warn" variant="warning" />
             </main>
+
             <div className="space-y-3">
               <InfoChip label="(Chips label)" />
               <InfoChip label="(Chips label)" showArrow />
@@ -191,13 +215,11 @@ const Layout = ({ page }: LayoutProps): JSX.Element => {
                     label="(Chips label)"
                     onClick={() => console.log('Chip clicked')}
                   />
-
                   <ButtonInfoChip
                     label="(No arrow)"
                     showArrow={false}
                     onClick={() => console.log('No arrow clicked')}
                   />
-
                   <ButtonInfoChip
                     label="(Disabled)"
                     disabled
@@ -206,12 +228,13 @@ const Layout = ({ page }: LayoutProps): JSX.Element => {
                 </div>
               </main>
             </div>
+
             <main className="min-h-screen bg-gray-50 p-[2rem]">
               <div className="grid grid-cols-2 gap-[1rem] max-w-[40rem]">
                 {/* Default */}
                 <Checkbox label="{Checkbox label}" name="c1" checked={false} onChange={() => {}} />
 
-                {/* Selected (right column style with selected tint) */}
+                {/* Selected */}
                 <Checkbox
                   label="{Checkbox label}"
                   name="c2"
@@ -220,7 +243,7 @@ const Layout = ({ page }: LayoutProps): JSX.Element => {
                   onChange={() => {}}
                 />
 
-                {/* Hover (real hover handled by CSS) */}
+                {/* Hover */}
                 <Checkbox label="{Checkbox label}" name="c3" />
 
                 {/* Selected (tile emphasis) */}
@@ -268,16 +291,18 @@ const Layout = ({ page }: LayoutProps): JSX.Element => {
                   className="ml-[1rem]"
                 />
               </div>
+
               <div className="w-full flex justify-center">
                 <Pagination
                   totalPages={total}
                   currentPage={pageNumbers}
                   onPageChange={setPage}
-                  siblingCount={1} // set 0 or 2 depending on density you want
+                  siblingCount={1}
                 />
               </div>
+
+              {/* Indicators + Tabs demo */}
               <div className="w-full flex flex-col items-center justify-center mt-4">
-                {/* IndicatorsPanel: composed demo (dots + loader) */}
                 <div className="mb-3">
                   <IndicatorsPanel
                     total={5}
@@ -285,13 +310,73 @@ const Layout = ({ page }: LayoutProps): JSX.Element => {
                     onIndicatorClick={(p: number) => setPage(p + 1)}
                   />
                 </div>
+
+                {/* ✅ Render the Tabs demo block here */}
+                <DemoTabsBlock />
+
+                {/* TabItem — State Playground */}
+                <div className="w-full max-w-5xl mt-8">
+                  <h2 className="mb-3 text-text-primary font-medium">TabItem – States</h2>
+
+                  {/* Not selected */}
+                  <div className="mb-4">
+                    <h3 className="mb-2 text-sm text-text-secondary">Not selected</h3>
+                    <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
+                      <TabItem label="Default (row)" onClick={() => {}} />
+                      <TabItem label="Default (col)" direction="col" onClick={() => {}} />
+                      <TabItem label="Disabled" disabled onClick={() => {}} />
+                    </div>
+                    <p className="mt-2 text-xs text-text-secondary">
+                      Hover to see bg <code>#F2F0EE</code>, press to see bg <code>#E4E2DF</code>,
+                      icon/text change to
+                      <code> #3B3D3C</code> (hover) and <code>#303231</code> (press).
+                    </p>
+                  </div>
+
+                  {/* Selected */}
+                  <div className="mb-4">
+                    <h3 className="mb-2 text-sm text-text-secondary">Selected</h3>
+                    <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
+                      <TabItem label="Selected (default)" active onClick={() => {}} />
+                      <TabItem label="Selected (hover → #D0E1F0)" active onClick={() => {}} />
+                      <TabItem label="Selected (press → #A6C6E3)" active onClick={() => {}} />
+                    </div>
+                    <p className="mt-2 text-xs text-text-secondary">
+                      Default bottom border <code>#1F619B</code>. On hover: bottom border{' '}
+                      <code>#164772</code>, bg
+                      <code> #D0E1F0</code>, icon/text <code>#164772</code>. On press: bottom border{' '}
+                      <code>#0B2741</code>, bg
+                      <code> #A6C6E3</code>, icon/text <code>#0B2741</code>.
+                    </p>
+                  </div>
+
+                  {/* Focus states */}
+                  <div className="mb-4">
+                    <h3 className="mb-2 text-sm text-text-secondary">Focus (keyboard)</h3>
+                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                      <TabItem label="Focus (not selected)" onClick={() => {}} />
+                      <TabItem label="Focus (selected)" active onClick={() => {}} />
+                    </div>
+                    <p className="mt-2 text-xs text-text-secondary">
+                      Use <kbd>Tab</kbd> to focus. Focus border is <code>2px</code> with{' '}
+                      <code>var(--Colors-Border-Action-Focus, #0B2741)</code>. For selected, bottom
+                      border stays <code>#1F619B</code> and icon/text are <code>#1F619B</code>.
+                    </p>
+                  </div>
+
+                  {/* Disabled – Selected */}
+                  <div className="mb-4">
+                    <h3 className="mb-2 text-sm text-text-secondary">
+                      Disabled (selected/not selected)
+                    </h3>
+                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                      <TabItem label="Disabled (not selected)" disabled onClick={() => {}} />
+                      <TabItem label="Disabled (selected)" active disabled onClick={() => {}} />
+                    </div>
+                  </div>
+                </div>
               </div>
             </main>
-            {/* <footer>
-              <div id="footer">
-                {route && <Placeholder name="headless-footer" rendering={route} />}
-              </div>
-            </footer> */}
           </>
         )}
       </div>
