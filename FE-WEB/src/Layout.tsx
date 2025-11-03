@@ -16,6 +16,7 @@ import { ButtonInfoChip } from './UI/Components/Atoms/ButtonInfoChip';
 import Pagination from './UI/Components/Atoms/Pagination';
 import IndicatorsPanel from './UI/Components/Atoms/IndicatorsPanel/IndicatorsPanel';
 import TabItem from './UI/Components/Atoms/TabItem/TabItem';
+import { cn } from '../src/pages/api/SitecoreInterAction/survey';
 
 // ✅ Use Tabs from the Tabs folder (not TabItem)
 import Tabs, { Tab } from './UI/Components/Atoms/TabItem/Tabs';
@@ -57,11 +58,62 @@ const Layout = ({ page }: LayoutProps): JSX.Element => {
   const fields = route?.fields as RouteFields;
   const mainClassPageEditing = mode.isEditing ? 'editing-mode' : 'prod-mode';
   const importMapDynamic = () => import('.sitecore/import-map');
+
+  // Local demo state
   const [val, setVal] = useState<string>('b'); // for the “selected tiles”
   const [valA, setValA] = useState<boolean>(true); // for the “selected tiles”
   const [group, setGroup] = useState<{ a: boolean; b: boolean }>({ a: false, b: true });
   const [pageNumbers, setPage] = React.useState(1);
   const total = 10;
+
+  // ✅ handleSubmit wired to a demo survey card below
+  const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
+    e.preventDefault();
+
+    const form = e.currentTarget as HTMLFormElement & {
+      name: { value: string };
+      email: { value: string };
+      q1: { value: string };
+      q2: { value: string };
+    };
+
+    const data = {
+      SurveyID: form.name.value,
+      EmployeeEmail: form.email.value,
+      SurveyResult: { q1: form.q1.value, q2: form.q2.value },
+    };
+
+    try {
+      const res = await fetch('/api/SitecoreInterAction/survey', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(data),
+      });
+
+      const ct = res.headers.get('content-type') || '';
+      const isJSON = ct.includes('application/json');
+
+      if (!res.ok) {
+        // Read whatever the server returned (JSON or HTML/text)
+        const errPayload = isJSON ? await res.json().catch(() => ({})) : await res.text();
+        throw new Error(
+          `HTTP ${res.status} ${res.statusText} — ${isJSON ? JSON.stringify(errPayload) : errPayload?.slice(0, 300)}`
+        );
+      }
+
+      const result = isJSON
+        ? await res.json()
+        : { success: false, error: 'Non-JSON success response' };
+
+      if (result?.success) {
+        alert('Survey saved successfully!');
+      } else {
+        alert('Failed to save survey: ' + JSON.stringify(result?.error ?? result));
+      }
+    } catch (err: any) {
+      alert('Failed to save survey: ' + (err?.message || 'Unknown error'));
+    }
+  };
 
   return (
     <>
@@ -83,6 +135,94 @@ const Layout = ({ page }: LayoutProps): JSX.Element => {
                 {route && <Placeholder name="headless-main" rendering={route} />}
               </div>
 
+              {/* ===================== */}
+              {/* Survey Card (demo)   */}
+              {/* ===================== */}
+              <section className="min-h-[1px] bg-gray-50 p-[2rem]">
+                <div className="max-w-3xl mx-auto">
+                  <div className="rounded-2xl shadow-sm border border-gray-200 bg-white p-6">
+                    <h2 className="text-xl font-medium text-text-primary mb-1">Quick Survey</h2>
+                    <p className="text-sm text-text-secondary mb-4">
+                      Fill the form and hit submit. This posts to <code>/api/survey</code>.
+                    </p>
+
+                    <form onSubmit={handleSubmit} className="grid grid-cols-1 gap-4">
+                      {/* Name */}
+                      <div>
+                        <label htmlFor="name" className="block text-sm text-text-secondary mb-1">
+                          Name
+                        </label>
+                        <input
+                          id="name"
+                          name="name"
+                          type="text"
+                          required
+                          placeholder="Your full name"
+                          className="w-full rounded-lg border border-gray-300 bg-white px-3 py-2 text-sm text-text-primary outline-none focus-visible:ring-2 focus-visible:ring-[var(--Colors-Border-Action-Focus,#0B2741)] focus-visible:border-[var(--Colors-Border-Action-Focus,#0B2741)]"
+                        />
+                      </div>
+
+                      {/* Email */}
+                      <div>
+                        <label htmlFor="email" className="block text-sm text-text-secondary mb-1">
+                          Email
+                        </label>
+                        <input
+                          id="email"
+                          name="email"
+                          type="email"
+                          required
+                          placeholder="name@example.com"
+                          className="w-full rounded-lg border border-gray-300 bg-white px-3 py-2 text-sm text-text-primary outline-none focus-visible:ring-2 focus-visible:ring-[var(--Colors-Border-Action-Focus,#0B2741)] focus-visible:border-[var(--Colors-Border-Action-Focus,#0B2741)]"
+                        />
+                      </div>
+
+                      {/* Question 1 */}
+                      <div>
+                        <label htmlFor="q1" className="block text-sm text-text-secondary mb-1">
+                          Question 1
+                        </label>
+                        <input
+                          id="q1"
+                          name="q1"
+                          type="text"
+                          required
+                          placeholder="Your answer for Q1"
+                          className="w-full rounded-lg border border-gray-300 bg-white px-3 py-2 text-sm text-text-primary outline-none focus-visible:ring-2 focus-visible:ring-[var(--Colors-Border-Action-Focus,#0B2741)] focus-visible:border-[var(--Colors-Border-Action-Focus,#0B2741)]"
+                        />
+                      </div>
+
+                      {/* Question 2 */}
+                      <div>
+                        <label htmlFor="q2" className="block text-sm text-text-secondary mb-1">
+                          Question 2
+                        </label>
+                        <textarea
+                          id="q2"
+                          name="q2"
+                          required
+                          placeholder="Your answer for Q2"
+                          rows={3}
+                          className="w-full rounded-lg border border-gray-300 bg-white px-3 py-2 text-sm text-text-primary outline-none focus-visible:ring-2 focus-visible:ring-[var(--Colors-Border-Action-Focus,#0B2741)] focus-visible:border-[var(--Colors-Border-Action-Focus,#0B2741)]"
+                        />
+                      </div>
+
+                      <div className="pt-2">
+                        <button
+                          type="submit"
+                          className="inline-flex items-center gap-2 rounded-lg border border-ocean-600 px-4 py-2 text-sm font-medium text-ocean-600 hover:border-[var(--Colors-Border-Action-Secondary-Hover,#164772)] hover:text-[var(--Colors-Border-Action-Secondary-Hover,#164772)] active:border-[var(--Colors-Border-Action-Press,#0B2741)] active:text-[var(--Colors-Border-Action-Press,#0B2741)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--Colors-Border-Action-Focus,#0B2741)]"
+                        >
+                          Submit survey
+                        </button>
+                      </div>
+                    </form>
+                  </div>
+                </div>
+              </section>
+
+              {/* ===================== */}
+              {/* Existing demo content */}
+              {/* ===================== */}
               <main className="min-h-screen bg-gray-50 p-[2rem]">
                 <div className="flex flex-col gap-3">
                   <div className="flex items-center gap-2">
