@@ -16,10 +16,10 @@ import { ButtonInfoChip } from './UI/Components/Atoms/ButtonInfoChip';
 import Pagination from './UI/Components/Atoms/Pagination';
 import IndicatorsPanel from './UI/Components/Atoms/IndicatorsPanel/IndicatorsPanel';
 import TabItem from './UI/Components/Atoms/TabItem/TabItem';
-import { cn } from '../src/pages/api/SitecoreInterAction/survey';
 
 // ✅ Use Tabs from the Tabs folder (not TabItem)
 import Tabs, { Tab } from './UI/Components/Atoms/TabItem/Tabs';
+import SitecoreSearchClient from 'components/TestFolder/SitecoreSearchClient';
 
 interface LayoutProps {
   page: Page;
@@ -77,10 +77,22 @@ const Layout = ({ page }: LayoutProps): JSX.Element => {
       q2: { value: string };
     };
 
+    // Read the visible question text from the labels so payload always matches the UI
+    const q1Label =
+      (form.querySelector('label[for="q1"]') as HTMLLabelElement)?.textContent?.trim() ||
+      'Question 1';
+    const q2Label =
+      (form.querySelector('label[for="q2"]') as HTMLLabelElement)?.textContent?.trim() ||
+      'Question 2';
+
     const data = {
       SurveyID: form.name.value,
       EmployeeEmail: form.email.value,
-      SurveyResult: { q1: form.q1.value, q2: form.q2.value },
+      // Structure SurveyResult as an array of question objects with id, question, answer, and (optional) type
+      SurveyResult: [
+        { id: 'q1', question: q1Label, answer: form.q1.value, type: 'text' },
+        { id: 'q2', question: q2Label, answer: form.q2.value, type: 'textarea' },
+      ],
     };
 
     try {
@@ -94,10 +106,11 @@ const Layout = ({ page }: LayoutProps): JSX.Element => {
       const isJSON = ct.includes('application/json');
 
       if (!res.ok) {
-        // Read whatever the server returned (JSON or HTML/text)
         const errPayload = isJSON ? await res.json().catch(() => ({})) : await res.text();
         throw new Error(
-          `HTTP ${res.status} ${res.statusText} — ${isJSON ? JSON.stringify(errPayload) : errPayload?.slice(0, 300)}`
+          `HTTP ${res.status} ${res.statusText} — ${
+            isJSON ? JSON.stringify(errPayload) : errPayload?.slice(0, 300)
+          }`
         );
       }
 
@@ -111,7 +124,7 @@ const Layout = ({ page }: LayoutProps): JSX.Element => {
         alert('Failed to save survey: ' + JSON.stringify(result?.error ?? result));
       }
     } catch (err: any) {
-      alert('Failed to save survey: ' + (err?.message || 'Unknown error'));
+      alert('Failed to save survey: ' + (err?.message || err || 'Unknown error'));
     }
   };
 
@@ -134,7 +147,10 @@ const Layout = ({ page }: LayoutProps): JSX.Element => {
               <div id="content">
                 {route && <Placeholder name="headless-main" rendering={route} />}
               </div>
-
+              <main className="min-h-screen p-6">
+                <h1 className="text-2xl font-bold mb-4">Search Demo</h1>
+                <SitecoreSearchClient />
+              </main>
               {/* ===================== */}
               {/* Survey Card (demo)   */}
               {/* ===================== */}
@@ -150,14 +166,14 @@ const Layout = ({ page }: LayoutProps): JSX.Element => {
                       {/* Name */}
                       <div>
                         <label htmlFor="name" className="block text-sm text-text-secondary mb-1">
-                          Name
+                          ID
                         </label>
                         <input
-                          id="name"
-                          name="name"
-                          type="text"
+                          id="id"
+                          name="id"
+                          type="number"
                           required
-                          placeholder="Your full name"
+                          placeholder="Your Work ID"
                           className="w-full rounded-lg border border-gray-300 bg-white px-3 py-2 text-sm text-text-primary outline-none focus-visible:ring-2 focus-visible:ring-[var(--Colors-Border-Action-Focus,#0B2741)] focus-visible:border-[var(--Colors-Border-Action-Focus,#0B2741)]"
                         />
                       </div>
@@ -180,7 +196,7 @@ const Layout = ({ page }: LayoutProps): JSX.Element => {
                       {/* Question 1 */}
                       <div>
                         <label htmlFor="q1" className="block text-sm text-text-secondary mb-1">
-                          Question 1
+                          Question 1 - How would you rate your overall experience?
                         </label>
                         <input
                           id="q1"
@@ -195,7 +211,7 @@ const Layout = ({ page }: LayoutProps): JSX.Element => {
                       {/* Question 2 */}
                       <div>
                         <label htmlFor="q2" className="block text-sm text-text-secondary mb-1">
-                          Question 2
+                          Question 2 - What is one thing we could do better?
                         </label>
                         <textarea
                           id="q2"
@@ -224,7 +240,7 @@ const Layout = ({ page }: LayoutProps): JSX.Element => {
               {/* Existing demo content */}
               {/* ===================== */}
               <main className="min-h-screen bg-gray-50 p-[2rem]">
-                <div className="flex flex-col gap-3">
+                {/* <div className="flex flex-col gap-3">
                   <div className="flex items-center gap-2">
                     <StatusDot variant="error" />
                     <ArcBadge tone="error">XXX</ArcBadge>
@@ -244,11 +260,11 @@ const Layout = ({ page }: LayoutProps): JSX.Element => {
                     <StatusDot variant="success" />
                     <ArcBadge tone="success">XXX</ArcBadge>
                   </div>
-                </div>
-
+                </div> */}
+                {/* 
                 <ActionBadge text="XXX" size="small" />
                 <ActionBadge text="XXX" size="medium" />
-                <ActionBadge text="XXX" size="large" />
+                <ActionBadge text="XXX" size="large" /> */}
 
                 <div className="grid grid-cols-2 gap-[1rem] max-w-[40rem]">
                   {/* Default */}
@@ -311,7 +327,7 @@ const Layout = ({ page }: LayoutProps): JSX.Element => {
                   />
                 </div>
 
-                <div className="mt-[2rem]">
+                {/* <div className="mt-[2rem]">
                   <h2 className="mb-[1rem] font-medium text-text-primary">Interactive group</h2>
                   <RadioButton
                     label="Left label"
@@ -331,10 +347,10 @@ const Layout = ({ page }: LayoutProps): JSX.Element => {
                     emphasizeSelected
                     className="ml-[1rem]"
                   />
-                </div>
+                </div> */}
               </main>
 
-              <ActionBadge text="XXX" size="small" variant="invert" />
+              {/* <ActionBadge text="XXX" size="small" variant="invert" />
               <ActionBadge text="XXX" size="medium" variant="invert" />
               <ActionBadge text="XXX" size="large" variant="invert" />
               <CardStaticMUI />
@@ -342,10 +358,10 @@ const Layout = ({ page }: LayoutProps): JSX.Element => {
               <ActionBadge text="Invert" variant="invert" />
               <ActionBadge text="Error" variant="error" />
               <ActionBadge text="Info" variant="info" />
-              <ActionBadge text="Warn" variant="warning" />
+              <ActionBadge text="Warn" variant="warning" /> */}
             </main>
 
-            <div className="space-y-3">
+            {/* <div className="space-y-3">
               <InfoChip label="(Chips label)" />
               <InfoChip label="(Chips label)" showArrow />
               <InfoChip label="(Chips label)" disabled />
@@ -367,7 +383,7 @@ const Layout = ({ page }: LayoutProps): JSX.Element => {
                   />
                 </div>
               </main>
-            </div>
+            </div> */}
 
             <main className="min-h-screen bg-gray-50 p-[2rem]">
               <div className="grid grid-cols-2 gap-[1rem] max-w-[40rem]">
@@ -412,7 +428,7 @@ const Layout = ({ page }: LayoutProps): JSX.Element => {
                 <Checkbox label="{Checkbox label}" name="c8" checked disabled emphasizeSelected />
               </div>
 
-              <div className="mt-[2rem]">
+              {/* <div className="mt-[2rem]">
                 <h2 className="mb-[1rem] font-medium text-text-primary">Interactive group</h2>
                 <Checkbox
                   label="Left label"
@@ -430,8 +446,8 @@ const Layout = ({ page }: LayoutProps): JSX.Element => {
                   emphasizeSelected
                   className="ml-[1rem]"
                 />
-              </div>
-
+              </div> */}
+              {/* 
               <div className="w-full flex justify-center">
                 <Pagination
                   totalPages={total}
@@ -439,7 +455,7 @@ const Layout = ({ page }: LayoutProps): JSX.Element => {
                   onPageChange={setPage}
                   siblingCount={1}
                 />
-              </div>
+              </div> */}
 
               {/* Indicators + Tabs demo */}
               <div className="w-full flex flex-col items-center justify-center mt-4">
