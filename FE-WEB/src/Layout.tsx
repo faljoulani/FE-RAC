@@ -19,7 +19,6 @@ import TabItem from './UI/Components/Atoms/TabItem/TabItem';
 
 // ✅ Use Tabs from the Tabs folder (not TabItem)
 import Tabs, { Tab } from './UI/Components/Atoms/TabItem/Tabs';
-import SitecoreSearchClient from 'components/TestFolder/SitecoreSearchClient';
 
 interface LayoutProps {
   page: Page;
