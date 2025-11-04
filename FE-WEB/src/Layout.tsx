@@ -19,6 +19,7 @@ import TabItem from './UI/Components/Atoms/TabItem/TabItem';
 
 // ✅ Use Tabs from the Tabs folder (not TabItem)
 import Tabs, { Tab } from './UI/Components/Atoms/TabItem/Tabs';
+import SearchResults from './UI/Components/TestComponents/SearchResults';
 
 interface LayoutProps {
   page: Page;
@@ -66,17 +67,18 @@ const Layout = ({ page }: LayoutProps): JSX.Element => {
   const total = 10;
 
   // ✅ handleSubmit wired to a demo survey card below
+  // ✅ handleSubmit fixed: reads `id`, uses expected camelCase keys
   const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
 
     const form = e.currentTarget as HTMLFormElement & {
-      name: { value: string };
+      id: { value: string }; // <— read the ID field
       email: { value: string };
       q1: { value: string };
       q2: { value: string };
     };
 
-    // Read the visible question text from the labels so payload always matches the UI
+    // Read visible labels so questions always match the UI
     const q1Label =
       (form.querySelector('label[for="q1"]') as HTMLLabelElement)?.textContent?.trim() ||
       'Question 1';
@@ -84,11 +86,11 @@ const Layout = ({ page }: LayoutProps): JSX.Element => {
       (form.querySelector('label[for="q2"]') as HTMLLabelElement)?.textContent?.trim() ||
       'Question 2';
 
-    const data = {
-      SurveyID: form.name.value,
-      EmployeeEmail: form.email.value,
-      // Structure SurveyResult as an array of question objects with id, question, answer, and (optional) type
-      SurveyResult: [
+    // ✅ Build payload with the keys your API accepts
+    const payload = {
+      surveyId: form.id.value, // or use `name` if you rename the input
+      employeeEmail: form.email.value, // API accepts `employeeEmail` or `email`
+      surveyResult: [
         { id: 'q1', question: q1Label, answer: form.q1.value, type: 'text' },
         { id: 'q2', question: q2Label, answer: form.q2.value, type: 'textarea' },
       ],
@@ -98,7 +100,7 @@ const Layout = ({ page }: LayoutProps): JSX.Element => {
       const res = await fetch('/api/SitecoreInterAction/survey', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify(data),
+        body: JSON.stringify(payload),
       });
 
       const ct = res.headers.get('content-type') || '';
@@ -108,7 +110,7 @@ const Layout = ({ page }: LayoutProps): JSX.Element => {
         const errPayload = isJSON ? await res.json().catch(() => ({})) : await res.text();
         throw new Error(
           `HTTP ${res.status} ${res.statusText} — ${
-            isJSON ? JSON.stringify(errPayload) : errPayload?.slice(0, 300)
+            isJSON ? JSON.stringify(errPayload) : String(errPayload).slice(0, 300)
           }`
         );
       }
@@ -116,7 +118,6 @@ const Layout = ({ page }: LayoutProps): JSX.Element => {
       const result = isJSON
         ? await res.json()
         : { success: false, error: 'Non-JSON success response' };
-
       if (result?.success) {
         alert('Survey saved successfully!');
       } else {
@@ -126,7 +127,8 @@ const Layout = ({ page }: LayoutProps): JSX.Element => {
       alert('Failed to save survey: ' + (err?.message || err || 'Unknown error'));
     }
   };
-
+  const PATH = '{8CCB4C44-A8DF-43D4-A187-DA71E7C4CE18}';
+  const TEMPLATE = '{95AFD377-3FE8-45C1-8389-360CB72B3769}';
   return (
     <>
       <Scripts />
@@ -146,10 +148,25 @@ const Layout = ({ page }: LayoutProps): JSX.Element => {
               <div id="content">
                 {route && <Placeholder name="headless-main" rendering={route} />}
               </div>
-              <main className="min-h-screen p-6">
-                <h1 className="text-2xl font-bold mb-4">Search Demo</h1>
-                <SitecoreSearchClient />
-              </main>
+              <>
+                <Head>
+                  <title>Sitecore Search Demo</title>
+                </Head>
+                <main className="min-h-screen bg-gray-50 py-10">
+                  <div className="mx-auto max-w-6xl px-4">
+                    <header className="mb-6">
+                      <h1 className="text-2xl font-semibold text-gray-900">Sitecore Search</h1>
+                      <p className="mt-1 text-gray-600">
+                        Results filtered by <code className="font-mono">{PATH}</code> and{' '}
+                        <code className="font-mono">{TEMPLATE}</code>.
+                      </p>
+                    </header>
+
+                    <SearchResults pathGuid={PATH} templateGuid={TEMPLATE} />
+                  </div>
+                </main>
+              </>
+
               {/* ===================== */}
               {/* Survey Card (demo)   */}
               {/* ===================== */}
@@ -172,7 +189,7 @@ const Layout = ({ page }: LayoutProps): JSX.Element => {
                           name="id"
                           type="number"
                           required
-                          placeholder="Your Work ID"
+                          placeholder="Your Work"
                           className="w-full rounded-lg border border-gray-300 bg-white px-3 py-2 text-sm text-text-primary outline-none focus-visible:ring-2 focus-visible:ring-[var(--Colors-Border-Action-Focus,#0B2741)] focus-visible:border-[var(--Colors-Border-Action-Focus,#0B2741)]"
                         />
                       </div>
