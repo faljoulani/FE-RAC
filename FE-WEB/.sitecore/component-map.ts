@@ -9,7 +9,6 @@ import * as SurveyResultList from 'src/components/TestFolder/SurveyResultList';
 import * as PrivacyPolicy from 'src/components/TestFolder/PrivacyPolicy';
 import * as CardStatic from 'src/components/TestFolder/CardStatic';
 
-
 // Components must be registered within the map to match the string key with component name in Sitecore
 export const componentMap = new Map<string, NextjsContentSdkComponent>([
   ['BYOCWrapper', BYOCWrapper],
@@ -22,3 +21,4 @@ export const componentMap = new Map<string, NextjsContentSdkComponent>([
 ]);
 
 export default componentMap;
+

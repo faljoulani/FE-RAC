@@ -20,6 +20,8 @@ import TabItem from './UI/Components/Atoms/TabItem/TabItem';
 // ✅ Use Tabs from the Tabs folder (not TabItem)
 import Tabs, { Tab } from './UI/Components/Atoms/TabItem/Tabs';
 import SearchResults from './UI/Components/TestComponents/SearchResults';
+import ContentItem from './UI/Components/Atoms/ContentItem';
+import ContentTabsList from './UI/Components/Atoms/ContentTabsList';
 
 interface LayoutProps {
   page: Page;
@@ -155,13 +157,27 @@ const Layout = ({ page }: LayoutProps): JSX.Element => {
                 <main className="min-h-screen bg-gray-50 py-10">
                   <div className="mx-auto max-w-6xl px-4">
                     <header className="mb-6">
+                      <ContentItem label="{LABEL}" className="" />
+
                       <h1 className="text-2xl font-semibold text-gray-900">Sitecore Search</h1>
                       <p className="mt-1 text-gray-600">
                         Results filtered by <code className="font-mono">{PATH}</code> and{' '}
                         <code className="font-mono">{TEMPLATE}</code>.
                       </p>
                     </header>
+                    <header className="mb-6">
+                      <ContentItem label="{LABEL}" className="" />
 
+                      <div className="mt-4">
+                        <ContentTabsList />
+                      </div>
+
+                      <h1 className="text-2xl font-semibold text-gray-900">Sitecore Search</h1>
+                      <p className="mt-1 text-gray-600">
+                        Results filtered by <code className="font-mono">{PATH}</code> and{' '}
+                        <code className="font-mono">{TEMPLATE}</code>.
+                      </p>
+                    </header>
                     <SearchResults pathGuid={PATH} templateGuid={TEMPLATE} />
                   </div>
                 </main>
