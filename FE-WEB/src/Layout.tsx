@@ -5,21 +5,24 @@ import React, { JSX, useState } from 'react';
 import Head from 'next/head';
 import { Field, DesignLibrary, Page, Placeholder } from '@sitecore-content-sdk/nextjs';
 import Scripts from 'src/Scripts';
-import { CardStaticMUI } from './UI/Components/TestComponents/CardStaticMUI';
+// import { CardStaticMUI } from './UI/Components/TestComponents/CardStaticMUI';
 import RadioButton from './UI/Components/Atoms/RadioButton';
 import Checkbox from './UI/Components/Atoms/CheckBox';
-import { StatusDot } from './UI/Components/Atoms/StatusDot';
-import { ArcBadge } from './UI/Components/Atoms/Badge';
-import { ActionBadge } from './UI/Components/Atoms/ActionBadge';
-import { InfoChip } from './UI/Components/Atoms/InfoChip';
-import { ButtonInfoChip } from './UI/Components/Atoms/ButtonInfoChip';
-import Pagination from './UI/Components/Atoms/Pagination';
+// import { StatusDot } from './UI/Components/Atoms/StatusDot';
+// import { ArcBadge } from './UI/Components/Atoms/Badge';
+// import { ActionBadge } from './UI/Components/Atoms/ActionBadge';
+// import { InfoChip } from './UI/Components/Atoms/InfoChip';
+// import { ButtonInfoChip } from './UI/Components/Atoms/ButtonInfoChip';
+// import Pagination from './UI/Components/Atoms/Pagination';
 import IndicatorsPanel from './UI/Components/Atoms/IndicatorsPanel/IndicatorsPanel';
 import TabItem from './UI/Components/Atoms/TabItem/TabItem';
 
 // ✅ Use Tabs from the Tabs folder (not TabItem)
 import Tabs, { Tab } from './UI/Components/Atoms/TabItem/Tabs';
 import SearchResults from './UI/Components/TestComponents/SearchResults';
+import ContentItem from './UI/Components/Atoms/ContentItem';
+import ContentTabsList from './UI/Components/Atoms/ContentTabsList';
+import Breadcrumb from './UI/Components/Atoms/Navigation/Breadcrumb';
 
 interface LayoutProps {
   page: Page;
@@ -60,11 +63,11 @@ const Layout = ({ page }: LayoutProps): JSX.Element => {
   const importMapDynamic = () => import('.sitecore/import-map');
 
   // Local demo state
-  const [val, setVal] = useState<string>('b'); // for the “selected tiles”
+  // const [val, setVal] = useState<string>('b'); // for the “selected tiles”
   const [valA, setValA] = useState<boolean>(true); // for the “selected tiles”
-  const [group, setGroup] = useState<{ a: boolean; b: boolean }>({ a: false, b: true });
+  // const [group, setGroup] = useState<{ a: boolean; b: boolean }>({ a: false, b: true });
   const [pageNumbers, setPage] = React.useState(1);
-  const total = 10;
+  // const total = 10;
 
   // ✅ handleSubmit wired to a demo survey card below
   // ✅ handleSubmit fixed: reads `id`, uses expected camelCase keys
@@ -155,13 +158,27 @@ const Layout = ({ page }: LayoutProps): JSX.Element => {
                 <main className="min-h-screen bg-gray-50 py-10">
                   <div className="mx-auto max-w-6xl px-4">
                     <header className="mb-6">
+                      <ContentItem label="{LABEL}" className="" />
+
                       <h1 className="text-2xl font-semibold text-gray-900">Sitecore Search</h1>
                       <p className="mt-1 text-gray-600">
                         Results filtered by <code className="font-mono">{PATH}</code> and{' '}
                         <code className="font-mono">{TEMPLATE}</code>.
                       </p>
                     </header>
+                    <header className="mb-6">
+                      <ContentItem label="{LABEL}" className="" />
 
+                      <div className="mt-4">
+                        <ContentTabsList />
+                      </div>
+
+                      <h1 className="text-2xl font-semibold text-gray-900">Sitecore Search</h1>
+                      <p className="mt-1 text-gray-600">
+                        Results filtered by <code className="font-mono">{PATH}</code> and{' '}
+                        <code className="font-mono">{TEMPLATE}</code>.
+                      </p>
+                    </header>
                     <SearchResults pathGuid={PATH} templateGuid={TEMPLATE} />
                   </div>
                 </main>
@@ -472,6 +489,18 @@ const Layout = ({ page }: LayoutProps): JSX.Element => {
                   siblingCount={1}
                 />
               </div> */}
+              <div className="w-full flex flex-col items-center justify-center mt-4">
+                <div className="mb-3">
+                  <Breadcrumb
+                    items={[
+                      { label: '{Label}', href: '/section' },
+                      { label: '{Label}', href: '/section/sub' },
+                      { label: '{Label}', href: '/section/sub/detail' },
+                      { label: '{Label}', href: '/section/sub/detail/final' },
+                    ]}
+                  />
+                </div>
+              </div>
 
               {/* Indicators + Tabs demo */}
               <div className="w-full flex flex-col items-center justify-center mt-4">

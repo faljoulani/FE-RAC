@@ -1,7 +1,7 @@
 // src/pages/survey.tsx
 import type { GetServerSideProps, NextPage } from 'next';
 
-export const getServerSideProps: GetServerSideProps = async (ctx) => {
+export const getServerSideProps: GetServerSideProps = async () => {
   return { props: { now: new Date().toISOString() } };
 };
 

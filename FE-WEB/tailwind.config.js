@@ -12,19 +12,29 @@ module.exports = {
         frutiger: ['"Frutiger LT Arabic"', 'system-ui', 'sans-serif'],
       },
       colors: {
-        // tailwind.config.js (inside theme.extend.colors)
+        // (kept your existing tokens)
         borderAction: {
           secondary_hover: 'var(--Colors-Border-Action-Secondary-Hover, #164772)',
           secondary_pressed: 'var(--Colors-Border-Action-Secondary-Pressed, #0B2741)',
-          /** ✅ default for focus on selected */
+          /** default for focus on selected */
           secondary_default: 'var(--Colors-Border-Action-Secondary-Default, #1F619B)',
         },
 
-        /** ✅ Surface tokens for selected hover/press backgrounds */
+        /** Surface tokens */
         surfaceAction: {
-          secondary_hover: 'var(--Colors-Surface-Action-Secondary-Hover, #D0E1F0)', // = ocean.100
-          secondary_pressed: 'var(--Colors-Surface-Action-Secondary-Press, #A6C6E3)', // = ocean.200
+          // already present
+          secondary_hover: 'var(--Colors-Surface-Action-Secondary-Hover, #D0E1F0)',
+          secondary_pressed: 'var(--Colors-Surface-Action-Secondary-Press, #A6C6E3)',
+          tertiary_hover: 'var(--Colors-Surface-Action-Tertiary-Hover, #F2F0EE)',
+
+          // ✅ ADDED (used by selected default state)
+          secondary_default: 'var(--Colors-Surface-Action-Secondary-Default, #EDF4FB)',
+          // ✅ ADDED (used by unselected press/active)
+          tertiary_press: 'var(--Colors-Surface-Action-Tertiary-Press, #E4E2DF)',
+          // ✅ ADDED (used by focus background)
+          focus_bg: '#FBF9F7',
         },
+
         statusText: { error: '#982314', warning: '#8E3400', info: '#045978', success: '#035E4C' },
         surface: {
           error: 'rgb(var(--Colors-Surface-Error) / <alpha-value>)',
@@ -41,14 +51,16 @@ module.exports = {
           secondary_pressed: '#0B2741',
         },
         status: { error: '#F93822', warning: '#FF5E00', info: '#00A9E0', success: '#00B08B' },
+
+        // (duplicate borderAction kept as-is in your original file)
         borderAction: {
           secondary_hover: 'var(--Colors-Border-Action-Secondary-Hover, #164772)',
           secondary_pressed: 'var(--Colors-Border-Action-Secondary-Pressed, #0B2741)',
+          focus: 'var(--Colors-Border-Action-Focus, #0B2741)', // ✅ add
         },
 
-        // 🌊 Existing palettes…
         ocean: {
-          800: '#0b2741', // pressed
+          800: '#0b2741',
           700: '#164772',
           600: '#1f619b',
           500: '#2574bb',
@@ -97,7 +109,6 @@ module.exports = {
           50: '#ffe6e6',
         },
 
-        /** ✅ Pagination color variants */
         pagination: {
           hover_bg: '#F2F0EE',
           press_bg: '#E4E2DF',
