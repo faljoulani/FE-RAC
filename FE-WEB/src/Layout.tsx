@@ -24,7 +24,7 @@ import ContentItem from './UI/Components/Atoms/ContentItem';
 import ContentTabsList from './UI/Components/Atoms/ContentTabsList';
 import Breadcrumb from './UI/Components/Atoms/Navigation/Breadcrumb';
 import HeroCanvas from './UI/Components/Organisms/HeroCanvas';
-import LoginPage from './UI/Components/Molecules/LogIn';
+import LoginPage from './UI/Components/Molecules/LogIn/LogIn';
 
 interface LayoutProps {
   page: Page;
