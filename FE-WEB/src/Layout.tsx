@@ -19,11 +19,11 @@ import TabItem from './UI/Components/Atoms/TabItem/TabItem';
 
 // ✅ Use Tabs from the Tabs folder (not TabItem)
 import Tabs, { Tab } from './UI/Components/Atoms/TabItem/Tabs';
-import SearchResults from './UI/Components/TestComponents/SearchResults';
-import ContentItem from './UI/Components/Atoms/ContentItem';
-import ContentTabsList from './UI/Components/Atoms/ContentTabsList';
+// import SearchResults from './UI/Components/TestComponents/SearchResults';
+// import ContentItem from './UI/Components/Atoms/ContentItem';
+// import ContentTabsList from './UI/Components/Atoms/ContentTabsList';
 import Breadcrumb from './UI/Components/Atoms/Navigation/Breadcrumb';
-import HeroCanvas from './UI/Components/Organisms/HeroCanvas';
+// import HeroCanvas from './UI/Components/Organisms/HeroCanvas';
 import LoginPage from './UI/Components/Molecules/LogIn/LogIn';
 
 interface LayoutProps {
