@@ -19,10 +19,12 @@ import TabItem from './UI/Components/Atoms/TabItem/TabItem';
 
 // ✅ Use Tabs from the Tabs folder (not TabItem)
 import Tabs, { Tab } from './UI/Components/Atoms/TabItem/Tabs';
-import SearchResults from './UI/Components/TestComponents/SearchResults';
-import ContentItem from './UI/Components/Atoms/ContentItem';
-import ContentTabsList from './UI/Components/Atoms/ContentTabsList';
+// import SearchResults from './UI/Components/TestComponents/SearchResults';
+// import ContentItem from './UI/Components/Atoms/ContentItem';
+// import ContentTabsList from './UI/Components/Atoms/ContentTabsList';
 import Breadcrumb from './UI/Components/Atoms/Navigation/Breadcrumb';
+// import HeroCanvas from './UI/Components/Organisms/HeroCanvas';
+import LoginPage from './UI/Components/Molecules/LogIn/LogIn';
 
 interface LayoutProps {
   page: Page;
@@ -130,8 +132,8 @@ const Layout = ({ page }: LayoutProps): JSX.Element => {
       alert('Failed to save survey: ' + (err?.message || err || 'Unknown error'));
     }
   };
-  const PATH = '{8CCB4C44-A8DF-43D4-A187-DA71E7C4CE18}';
-  const TEMPLATE = '{95AFD377-3FE8-45C1-8389-360CB72B3769}';
+  // const PATH = '{8CCB4C44-A8DF-43D4-A187-DA71E7C4CE18}';
+  // const TEMPLATE = '{95AFD377-3FE8-45C1-8389-360CB72B3769}';
   return (
     <>
       <Scripts />
@@ -147,15 +149,25 @@ const Layout = ({ page }: LayoutProps): JSX.Element => {
           <DesignLibrary loadImportMap={importMapDynamic} />
         ) : (
           <>
+            <>
+              <LoginPage />
+            </>
             <main>
               <div id="content">
                 {route && <Placeholder name="headless-main" rendering={route} />}
               </div>
               <>
+                <main>
+                  {/* Default positioning */}
+
+                  {/* Or custom positioning */}
+                  {/* <HeroCanvas innerLeft="-18rem" innerTop="-6rem" /> */}
+                </main>
                 <Head>
                   <title>Sitecore Search Demo</title>
                 </Head>
-                <main className="min-h-screen bg-gray-50 py-10">
+
+                {/* <main className="min-h-screen bg-gray-50 py-10">
                   <div className="mx-auto max-w-6xl px-4">
                     <header className="mb-6">
                       <ContentItem label="{LABEL}" className="" />
@@ -181,12 +193,13 @@ const Layout = ({ page }: LayoutProps): JSX.Element => {
                     </header>
                     <SearchResults pathGuid={PATH} templateGuid={TEMPLATE} />
                   </div>
-                </main>
+                </main> */}
               </>
 
               {/* ===================== */}
               {/* Survey Card (demo)   */}
               {/* ===================== */}
+
               <section className="min-h-[1px] bg-gray-50 p-[2rem]">
                 <div className="max-w-3xl mx-auto">
                   <div className="rounded-2xl shadow-sm border border-gray-200 bg-white p-6">
