@@ -25,6 +25,7 @@ import Tabs, { Tab } from './UI/Components/Atoms/TabItem/Tabs';
 import Breadcrumb from './UI/Components/Atoms/Navigation/Breadcrumb';
 // import HeroCanvas from './UI/Components/Organisms/HeroCanvas';
 import LoginPage from './UI/Components/Molecules/LogIn/LogIn';
+import HeaderExample from './UI/Components/Molecules/Header/Example';
 
 interface LayoutProps {
   page: Page;
@@ -150,7 +151,7 @@ const Layout = ({ page }: LayoutProps): JSX.Element => {
         ) : (
           <>
             <>
-              <LoginPage />
+              {/* <LoginPage /> */} <HeaderExample />
             </>
             <main>
               <div id="content">
