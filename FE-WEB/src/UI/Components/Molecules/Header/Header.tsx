@@ -4,7 +4,7 @@ import React from 'react';
 import chevron from '../../../../assets/imgs/Vector.png';
 import Logo from '../../../../assets/imgs/Logo.svg';
 
-import LoupeIcon from '../../../../assets/imgs/LoupeIcon.png';
+import LoupeIcon from '../../../../assets/imgs/search.svg';
 
 import imgMoon from '../../../../assets/imgs/moon.svg';
 
@@ -12,13 +12,6 @@ import imgAccessibility from '../../../../assets/imgs/accessibility.svg';
 
 import imgNotification from '../../../../assets/imgs/notification.svg';
 import imgAvatar from '../../../../assets/imgs/Avatar.png';
-
-// const imgLogo = 'https://www.figma.com/api/mcp/asset/a5f5db74-a9c9-48ea-8d71-173b656205ac';
-// const imgSearch = 'https://www.figma.com/api/mcp/asset/789da58b-a912-45eb-9f9c-73a7ccc07ac9';
-// const imgMoon = 'https://www.figma.com/api/mcp/asset/00d02f0f-5caa-4b78-ab44-7da670f76a93';
-// const imgAccessibility = 'https://www.figma.com/api/mcp/asset/12d50a42-e71a-4aad-a411-a96c0876e6fb';
-// const imgNotification = 'https://www.figma.com/api/mcp/asset/dc8ede05-2310-4690-b06f-2e0a3f386cda';
-// const imgAvatar = 'https://www.figma.com/api/mcp/asset/d0db6592-a0c4-495e-936e-a49427148d72';
 
 export type HeaderProps = {
   userName?: string;
