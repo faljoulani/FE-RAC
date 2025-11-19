@@ -26,6 +26,8 @@ import Breadcrumb from './UI/Components/Atoms/Navigation/Breadcrumb';
 // import HeroCanvas from './UI/Components/Organisms/HeroCanvas';
 import LoginPage from './UI/Components/Molecules/LogIn/LogIn';
 
+import Sidebar from './UI/Components/Atoms/Sidebar/Sidebar';
+
 interface LayoutProps {
   page: Page;
 }
@@ -149,8 +151,12 @@ const Layout = ({ page }: LayoutProps): JSX.Element => {
           <DesignLibrary loadImportMap={importMapDynamic} />
         ) : (
           <>
-            <>
+            {/* <>
               <LoginPage />
+            </> */}
+
+            <>
+              <Sidebar />
             </>
             <main>
               <div id="content">
