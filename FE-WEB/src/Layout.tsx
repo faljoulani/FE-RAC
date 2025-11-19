@@ -28,6 +28,9 @@ import LoginPage from './UI/Components/Molecules/LogIn/LogIn';
 
 import Sidebar from './UI/Components/Atoms/Sidebar/Sidebar';
 
+import HeaderExample from './UI/Components/Molecules/Header/Example';
+import GreetingComponent from './UI/Components/Organisms/DashBoard/GreetingComponent';
+import avatar from './assets/imgs/Avatar.png';
 interface LayoutProps {
   page: Page;
 }
@@ -151,13 +154,15 @@ const Layout = ({ page }: LayoutProps): JSX.Element => {
           <DesignLibrary loadImportMap={importMapDynamic} />
         ) : (
           <>
-            {/* <>
+            <>
+              <HeaderExample />
               <LoginPage />
-            </> */}
+            </>
 
             <>
               <Sidebar />
             </>
+
             <main>
               <div id="content">
                 {route && <Placeholder name="headless-main" rendering={route} />}
@@ -201,11 +206,27 @@ const Layout = ({ page }: LayoutProps): JSX.Element => {
                   </div>
                 </main> */}
               </>
+              <div className="bg-[#EEF1F4] p-6">
+                <div className="grid grid-cols-1 sm:grid-cols-1 lg:grid-cols-2 xl:grid-cols-2 gap-6">
+                  {Array.from({ length: 4 }).map((_, idx) => (
+                    <GreetingComponent
+                      key={idx}
+                      avatarSrc={avatar.src} // example avatar
+                      title={<>Good morning Ahmad 👋</>}
+                      subtitle={
+                        <>
+                          Welcome Back, You have <span className="font-bold">24 tasks</span> waiting
+                          for you today
+                        </>
+                      }
+                    />
+                  ))}
+                </div>
+              </div>
 
               {/* ===================== */}
               {/* Survey Card (demo)   */}
               {/* ===================== */}
-
               <section className="min-h-[1px] bg-gray-50 p-[2rem]">
                 <div className="max-w-3xl mx-auto">
                   <div className="rounded-2xl shadow-sm border border-gray-200 bg-white p-6">
@@ -287,7 +308,6 @@ const Layout = ({ page }: LayoutProps): JSX.Element => {
                   </div>
                 </div>
               </section>
-
               {/* ===================== */}
               {/* Existing demo content */}
               {/* ===================== */}
@@ -401,7 +421,6 @@ const Layout = ({ page }: LayoutProps): JSX.Element => {
                   />
                 </div> */}
               </main>
-
               {/* <ActionBadge text="XXX" size="small" variant="invert" />
               <ActionBadge text="XXX" size="medium" variant="invert" />
               <ActionBadge text="XXX" size="large" variant="invert" />
