@@ -151,7 +151,8 @@ const Layout = ({ page }: LayoutProps): JSX.Element => {
         ) : (
           <>
             <>
-              {/* <LoginPage /> */} <HeaderExample />
+              <HeaderExample />
+              <LoginPage />
             </>
             <main>
               <div id="content">
