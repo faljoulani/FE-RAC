@@ -1,15 +1,26 @@
-// pages/api/saml/login.ts
-import type { NextApiRequest, NextApiResponse } from 'next';
-import { initSaml } from '../../../lib/saml';
+// pages/api/auth/saml/login.ts
+import { ApiReq, ApiRes, withSamlAuth } from 'lib/authHandler';
+import type { NextApiHandler } from 'next';
+import passport from 'passport';
 
-const passport = initSaml();
+const loginHandler: NextApiHandler = withSamlAuth((req: ApiReq, res: ApiRes) => {
+  const callbackEnv = process.env.SAML_CALLBACK_URL;
 
-export default function handler(req: NextApiRequest, res: NextApiResponse) {
-  // Start SAML login (redirect to Azure)
-  passport.authenticate('saml', {
-    failureRedirect: '/',
-    failureFlash: false,
-  })(req, res, () => {
-    // passport will handle the redirect
-  });
-}
+  console.log('🔁 [SAML] Login started');
+  console.log('🔁 [SAML] Will redirect user to Azure AD.');
+  console.log('🔁 [SAML] Expected callback URL (SAML_CALLBACK_URL):', callbackEnv);
+
+  return (
+    passport.authenticate('saml', {
+      failureRedirect: '/auth/error',
+    }) as any
+  )(req, res);
+});
+
+export default loginHandler;
+
+export const config = {
+  api: {
+    bodyParser: false,
+  },
+};
