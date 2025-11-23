@@ -32,6 +32,10 @@ import Sidebar from './UI/Components/Atoms/Sidebar/Sidebar';
 import HeaderExample from './UI/Components/Molecules/Header/Example';
 import GreetingComponent from './UI/Components/Organisms/DashBoard/GreetingComponent';
 import avatar from './assets/imgs/Avatar.png';
+import icon from './assets/imgs/clipboard-tick.svg';
+
+import QuickActions from './UI/Components/Organisms/DashBoard/QuickActions/QuickActions';
+import { QuickActionItem } from './UI/Components/Organisms/DashBoard/QuickActions/QuickActionItem';
 interface LayoutProps {
   page: Page;
 }
@@ -225,7 +229,24 @@ const Layout = ({ page }: LayoutProps): JSX.Element => {
                   ))}
                 </div>
               </div>
-
+              <QuickActions headerLeft="Quick actions" headerActionLabel="View all">
+                <QuickActionItem
+                  label="New request"
+                  icon={<img src={icon?.src} alt="" className="w-full h-full" />}
+                />
+                <QuickActionItem
+                  label="Upload file"
+                  icon={<img src={icon?.src} alt="" className="w-full h-full" />}
+                />
+                <QuickActionItem
+                  label="Create task"
+                  icon={<img src={icon?.src} alt="" className="w-full h-full" />}
+                />
+                <QuickActionItem
+                  label="View reports"
+                  icon={<img src={icon?.src} alt="" className="w-full h-full" />}
+                />
+              </QuickActions>
               {/* ===================== */}
               {/* Survey Card (demo)   */}
               {/* ===================== */}
