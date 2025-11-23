@@ -25,6 +25,7 @@ import Tabs, { Tab } from './UI/Components/Atoms/TabItem/Tabs';
 import Breadcrumb from './UI/Components/Atoms/Navigation/Breadcrumb';
 // import HeroCanvas from './UI/Components/Organisms/HeroCanvas';
 import LoginPage from './UI/Components/Molecules/LogIn/LogIn';
+import DashBoard from './UI/Components/Organisms/DashBoard/DashBoard';
 
 import Sidebar from './UI/Components/Atoms/Sidebar/Sidebar';
 
@@ -157,10 +158,11 @@ const Layout = ({ page }: LayoutProps): JSX.Element => {
             <>
               <HeaderExample />
               <LoginPage />
+              <DashBoard />
             </>
 
             <>
-              <Sidebar />
+              {/* <Sidebar /> */}
             </>
 
             <main>
