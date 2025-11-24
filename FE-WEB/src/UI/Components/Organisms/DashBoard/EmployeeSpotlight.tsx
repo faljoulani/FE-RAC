@@ -2,10 +2,9 @@
 
 import React, { useEffect, useState, useRef } from 'react';
 import { Swiper, SwiperSlide } from 'swiper/react';
-import { Navigation, Pagination, EffectCoverflow } from 'swiper/modules';
+import { Navigation, Pagination } from 'swiper/modules';
 
 import 'swiper/css';
-import 'swiper/css/effect-coverflow';
 import 'swiper/css/pagination';
 import 'swiper/css/navigation';
 
@@ -47,18 +46,8 @@ export default function EmployeeSpotlight() {
           {/* Swiper */}
           <Swiper
             slidesPerView={3}
-            spaceBetween={30}
             centeredSlides={true}
-            effect={'coverflow'}
-            grabCursor={true}
-            coverflowEffect={{
-              rotate: 50,
-              stretch: 0,
-              depth: 100,
-              modifier: 1,
-              slideShadows: true,
-            }}
-            modules={[Navigation, Pagination, EffectCoverflow]}
+            modules={[Navigation, Pagination]}
             navigation={{
               prevEl: prevRef.current,
               nextEl: nextRef.current,

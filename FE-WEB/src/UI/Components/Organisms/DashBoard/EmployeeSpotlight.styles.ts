@@ -80,6 +80,18 @@ const EmployeeSpotlightSlider = styled.div`
             color: #ffffff;
             font-size: 1.25rem;
             font-weight: 700;
+
+            transition: transform 0.4s ease;
+            transform: scale(0.7);
+
+            &.swiper-slide-active {
+              transform: scale(1);
+            }
+
+            &.swiper-slide-next,
+            &.swiper-slide-prev {
+              transform: scale(0.85);
+            }
           }
         }
       }

@@ -70,7 +70,7 @@ const InternalAnnouncementSlider = styled.div`
 
         .swiper-wrapper {
           .swiper-slide {
-            background-color: #f87171;
+            background-color: #ffffff;
             height: 18.75rem;
             display: flex;
             align-items: center;
@@ -78,6 +78,91 @@ const InternalAnnouncementSlider = styled.div`
             color: #ffffff;
             font-size: 1.25rem;
             font-weight: 700;
+
+            .slider-data {
+              display: flex;
+              height: 100%;
+              width: 100%;
+              gap: 16px;
+
+              .slider-img {
+                position: relative;
+                display: flex;
+                align-items: flex-end;
+                padding: 34px 24px;
+                width: 45%;
+
+                &:before {
+                  content: '';
+                  position: absolute;
+                  bottom: 0;
+                  right: 0;
+                  width: 0;
+                  height: 0;
+                  border-top: 50px solid transparent;
+                  border-right: 50px solid #ffffff;
+                }
+
+                .content {
+                  display: flex;
+                  flex-direction: column;
+                  align-items: flex-start;
+                  gap: 20px;
+                  width: 90%;
+
+                  .date {
+                    color: #ffffff;
+                    font-size: 12px;
+                    font-style: normal;
+                    font-weight: 400;
+                    line-height: 16px;
+                  }
+
+                  .title {
+                    color: #ffffff;
+                    font-size: 24px;
+                    font-style: normal;
+                    font-weight: 700;
+                    line-height: 32px;
+                  }
+
+                  button {
+                    background-color: #2574bb;
+                    color: #edf4fb;
+                    font-size: 14px;
+                    font-style: normal;
+                    font-weight: 700;
+                    line-height: 24px;
+                    display: flex;
+                    min-width: 96px;
+                    padding: 8px 16px;
+                    justify-content: center;
+                    align-items: center;
+                    gap: 8px;
+                  }
+                }
+              }
+
+              .slider-content {
+                width: 53%;
+
+                img {
+                  margin-bottom: 24px;
+                }
+
+                .content {
+                  color: #404042;
+                  font-size: 16px;
+                  font-style: normal;
+                  font-weight: 400;
+                  line-height: 24px;
+                  display: -webkit-box;
+                  -webkit-line-clamp: 10;
+                  -webkit-box-orient: vertical;
+                  overflow: hidden;
+                }
+              }
+            }
           }
         }
       }

@@ -47,6 +47,7 @@ export default function InternalAnnouncements() {
           <Swiper
             direction="vertical"
             modules={[Navigation, Pagination]}
+            spaceBetween={20}
             navigation={{
               prevEl: prevRef.current,
               nextEl: nextRef.current,
@@ -63,7 +64,28 @@ export default function InternalAnnouncements() {
           >
             {slides.map((text, index) => (
               <SwiperSlide key={index}>
-                <div>{text}</div>
+                <div className="slider-data">
+                  <div
+                    className="slider-img"
+                    style={{ backgroundImage: "url('https://placehold.co/282x447')" }}
+                  >
+                    <div className="content">
+                      <span className="date">Tue March 18, 2025</span>
+                      <h4 className="title">🚀 New Employee App – Trial Version</h4>
+                      <button>Download Now</button>
+                    </div>
+                  </div>
+                  <div className="slider-content">
+                    <img src={'https://placehold.co/140x48'} />
+                    <p className="content">
+                      Dear colleagues,Greetings to all of you. Our booth, we showcased our solutions
+                      and engaged with attendees to explore innovative approaches to enhancin
+                      customer ndees to exploexperience participatio Our booth, we showcased our
+                      solutions and engaged with attendees to explore innovative approaches to
+                      enhancin customer ndees to exploexperience ... Read More
+                    </p>
+                  </div>
+                </div>
               </SwiperSlide>
             ))}
           </Swiper>
