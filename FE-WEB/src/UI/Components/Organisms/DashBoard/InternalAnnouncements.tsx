@@ -15,7 +15,7 @@ export default function InternalAnnouncements() {
   const nextRef = useRef<HTMLDivElement | null>(null);
   const paginationRef = useRef<HTMLDivElement | null>(null);
 
-  const slides = ['Slide 1', 'Slide 2', 'Slide 3'];
+  const slides = ['Slide 1', 'Slide 2', 'Slide 3', 'Slide 4', 'Slide 5'];
 
   const [isClient, setIsClient] = useState(false);
   useEffect(() => setIsClient(true), []);

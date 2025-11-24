@@ -2,7 +2,7 @@ import styled from 'styled-components';
 
 const InternalAnnouncementSlider = styled.div`
   .internal-announcement-slider {
-    width: 750px;
+    width: 100%;
     padding: 1.5rem;
     background-color: #ffffff;
     border: 1px solid #000;
