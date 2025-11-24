@@ -35,6 +35,7 @@ import icon from './assets/imgs/clipboard-tick.svg';
 import QuickActions from './UI/Components/Organisms/DashBoard/QuickActions/QuickActions';
 import { QuickActionItem } from './UI/Components/Organisms/DashBoard/QuickActions/QuickActionItem';
 import { NewsSection } from './UI/Components/Organisms';
+import MyTask from './UI/Components/Organisms/DashBoard/MyTasks';
 interface LayoutProps {
   page: Page;
 }
@@ -165,7 +166,10 @@ const Layout = ({ page }: LayoutProps): JSX.Element => {
             </>
             <div className="p-8 bg-gray-100 min-h-screen">
               <NewsSection onViewAll={() => alert('View All clicked')} />
+
+              <MyTask />
             </div>
+
             <>{/* <Sidebar /> */}</>
 
             <main>
