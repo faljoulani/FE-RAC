@@ -27,8 +27,6 @@ import Breadcrumb from './UI/Components/Atoms/Navigation/Breadcrumb';
 import LoginPage from './UI/Components/Molecules/LogIn/LogIn';
 import DashBoard from './UI/Components/Organisms/DashBoard/DashBoard';
 
-import Sidebar from './UI/Components/Atoms/Sidebar/Sidebar';
-
 import HeaderExample from './UI/Components/Molecules/Header/Example';
 import GreetingComponent from './UI/Components/Organisms/DashBoard/GreetingComponent';
 import avatar from './assets/imgs/Avatar.png';
@@ -36,6 +34,7 @@ import icon from './assets/imgs/clipboard-tick.svg';
 
 import QuickActions from './UI/Components/Organisms/DashBoard/QuickActions/QuickActions';
 import { QuickActionItem } from './UI/Components/Organisms/DashBoard/QuickActions/QuickActionItem';
+import { NewsSection } from './UI/Components/Organisms';
 interface LayoutProps {
   page: Page;
 }
@@ -164,10 +163,10 @@ const Layout = ({ page }: LayoutProps): JSX.Element => {
               <LoginPage />
               <DashBoard />
             </>
-
-            <>
-              {/* <Sidebar /> */}
-            </>
+            <div className="p-8 bg-gray-100 min-h-screen">
+              <NewsSection onViewAll={() => alert('View All clicked')} />
+            </div>
+            <>{/* <Sidebar /> */}</>
 
             <main>
               <div id="content">
