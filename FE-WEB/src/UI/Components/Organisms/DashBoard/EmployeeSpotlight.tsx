@@ -13,28 +13,29 @@ export default function EmployeeSpotlight() {
   const nextRef = useRef<HTMLDivElement | null>(null);
   const paginationRef = useRef<HTMLDivElement | null>(null);
 
-  const slides = ['Slide 1', 'Slide 2', 'Slide 3', 'Slide 4', 'Slide 5'];
+  const slides: string[] = ['Slide 1', 'Slide 2', 'Slide 3', 'Slide 4', 'Slide 5'];
 
-  const [isClient, setIsClient] = useState(false);
+  const [isClient, setIsClient] = useState<boolean>(false);
   useEffect(() => setIsClient(true), []);
   if (!isClient) return null;
 
   return (
     <div className="employee-spotlight-slider w-full p-4 pb-[2.375rem] bg-white border border-black float-right">
-      <div className="slider-header flex items-center justify-between pb-4 mb-[1.875rem] border-b border-[#e6e7f2]">
-        <h2 className="slider-title text-[#164772] text-[1.25rem] font-bold leading-[28px]">
+      {/* Header */}
+      <div className="flex items-center justify-between pb-4 mb-[1.875rem] border-b border-[#e6e7f2]">
+        <h2 className="text-[#164772] text-[1.25rem] font-bold leading-[28px]">
           Employee Spotlight
         </h2>
-        <a className="slider-view-all text-[#1f619b] text-[1rem] font-normal leading-[1.5rem]">
-          View All
-        </a>
+        <a className="text-[#1f619b] text-[1rem] font-normal leading-[1.5rem]">View All</a>
       </div>
-      <div className="slider-wrapper relative mx-auto">
+
+      {/* Slider Wrapper */}
+      <div className="relative mx-auto">
         {/* Navigation */}
-        <div className="swiper-navigation absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 flex items-center justify-between flex-row gap-3 w-full z-[1000]">
+        <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 flex items-center justify-between flex-row gap-3 w-full z-[1000]">
           <div
             ref={prevRef}
-            className="arrow h-12 w-12 text-[1.5rem] flex items-center justify-center border border-[#4b8cc7] rounded-[12.5rem] cursor-pointer"
+            className="h-12 w-12 text-[1.5rem] flex items-center justify-center border border-[#4b8cc7] rounded-[12.5rem] cursor-pointer"
           >
             <svg width="20" height="20" viewBox="0 0 24 24">
               <path d="M15 18l-6-6 6-6" stroke="currentColor" strokeWidth="2" fill="none" />
@@ -42,7 +43,7 @@ export default function EmployeeSpotlight() {
           </div>
           <div
             ref={nextRef}
-            className="arrow h-12 w-12 text-[1.5rem] flex items-center justify-center border border-[#4b8cc7] rounded-[12.5rem] cursor-pointer"
+            className="h-12 w-12 text-[1.5rem] flex items-center justify-center border border-[#4b8cc7] rounded-[12.5rem] cursor-pointer"
           >
             <svg width="20" height="20" viewBox="0 0 24 24">
               <path d="M9 6l6 6-6 6" stroke="currentColor" strokeWidth="2" fill="none" />
@@ -70,7 +71,7 @@ export default function EmployeeSpotlight() {
           }}
           className="static w-full h-[350px] rounded-none"
         >
-          {slides.map((text, index) => (
+          {slides.map((text: string, index: number) => (
             <SwiperSlide
               key={index}
               className="!h-[18.75rem] bg-[#f87171] !flex items-center justify-center text-white text-[1.25rem] font-bold"
@@ -86,6 +87,7 @@ export default function EmployeeSpotlight() {
           className="swiper-pagination absolute bottom-0 !left-1/2 !w-auto -translate-x-1/2 !translate-y-[-50%] flex items-center justify-between gap-3"
         ></div>
       </div>
+
       {/* Swiper Slide Scaling + Pagination (GLOBAL OVERRIDES) */}
       <style jsx global>{`
         .employee-spotlight-slider .swiper-slide {

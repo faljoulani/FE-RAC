@@ -13,40 +13,41 @@ export default function InternalAnnouncements() {
   const nextRef = useRef<HTMLDivElement | null>(null);
   const paginationRef = useRef<HTMLDivElement | null>(null);
 
-  const slides = ['Slide 1', 'Slide 2', 'Slide 3', 'Slide 4', 'Slide 5'];
+  const slides: string[] = ['Slide 1', 'Slide 2', 'Slide 3', 'Slide 4', 'Slide 5'];
 
-  const [isClient, setIsClient] = useState(false);
+  const [isClient, setIsClient] = useState<boolean>(false);
   useEffect(() => setIsClient(true), []);
   if (!isClient) return null;
 
   return (
     <div className="internal-announcement-slider">
       <div className="w-full p-[1.5rem] bg-white border">
-        <div className="slider-header flex items-center justify-between pb-[1rem] mb-[1.875rem] border-b border-[#e6e7f2]">
-          <h2 className="slider-title text-[#164772] text-[1.25rem] font-bold leading-[28px]">
+        {/* Header */}
+        <div className="flex items-center justify-between pb-[1rem] mb-[1.875rem] border-b border-[#e6e7f2]">
+          <h2 className="text-[#164772] text-[1.25rem] font-bold leading-[28px]">
             Internal Announcements
           </h2>
-          <a className="slider-view-all text-[#1f619b] text-[1rem] font-normal leading-[1.5rem]">
-            View All
-          </a>
+          <a className="text-[#1f619b] text-[1rem] font-normal leading-[1.5rem]">View All</a>
         </div>
-        <div className="slider-wrapper relative m-auto">
+
+        {/* Slider */}
+        <div className="relative mx-auto">
           {/* Navigation */}
-          <div className="swiper-navigation absolute bottom-0 left-0 flex flex-col items-center justify-center gap-[0.75rem] z-10">
+          <div className="absolute bottom-0 left-0 flex flex-col items-center justify-center gap-[0.75rem] z-10">
             <div
               ref={prevRef}
-              className="arrow h-[3rem] w-[3rem] text-[1.5rem] flex items-center justify-center border border-[#4b8cc7] rounded-[12.5rem] rotate-90 cursor-pointer"
+              className="h-[3rem] w-[3rem] text-[1.5rem] flex items-center justify-center border border-[#4b8cc7] rounded-[12.5rem] rotate-90 cursor-pointer"
             >
               <svg width="20" height="20" viewBox="0 0 24 24">
-                <path d="M15 18l-6-6 6-6" stroke="currentColor" strokeWidth="2" fill="none" />
+                <path d="M15 18l-6-6 6-6" stroke="currentColor" strokeWidth={2} fill="none" />
               </svg>
             </div>
             <div
               ref={nextRef}
-              className="arrow h-[3rem] w-[3rem] text-[1.5rem] flex items-center justify-center border border-[#4b8cc7] rounded-[12.5rem] rotate-90 cursor-pointer"
+              className="h-[3rem] w-[3rem] text-[1.5rem] flex items-center justify-center border border-[#4b8cc7] rounded-[12.5rem] rotate-90 cursor-pointer"
             >
               <svg width="20" height="20" viewBox="0 0 24 24">
-                <path d="M9 6l6 6-6 6" stroke="currentColor" strokeWidth="2" fill="none" />
+                <path d="M9 6l6 6-6 6" stroke="currentColor" strokeWidth={2} fill="none" />
               </svg>
             </div>
           </div>
@@ -71,21 +72,21 @@ export default function InternalAnnouncements() {
             }}
             className="static w-full h-[500px] rounded-none !pl-[65px]"
           >
-            {slides.map((text, index) => (
+            {slides.map((text: string, index: number) => (
               <SwiperSlide
                 key={index}
                 className="bg-white h-[18.75rem] flex items-center justify-center text-white text-[1.25rem] font-bold"
               >
-                <div className="slider-data flex h-full w-full gap-[16px]">
+                <div className="flex h-full w-full gap-[16px]">
                   <div
-                    className="slider-img relative flex items-end p-[34px_24px] w-[45%]"
+                    className="relative flex items-end p-[34px_24px] w-[45%]"
                     style={{ backgroundImage: "url('https://placehold.co/282x447')" }}
                   >
-                    <div className="content flex flex-col items-start gap-[20px] w-[90%]">
-                      <span className="date text-white text-[12px] font-normal leading-[16px]">
+                    <div className="flex flex-col items-start gap-[20px] w-[90%]">
+                      <span className="text-white text-[12px] font-normal leading-[16px]">
                         Tue March 18, 2025
                       </span>
-                      <h4 className="title text-white text-[24px] font-bold leading-[32px]">
+                      <h4 className="text-white text-[24px] font-bold leading-[32px]">
                         🚀 New Employee App – Trial Version
                       </h4>
                       <button className="bg-[#2574bb] text-[#edf4fb] text-[14px] font-bold leading-[24px] flex min-w-[96px] py-[8px] px-[16px] items-center justify-center gap-[8px]">
@@ -93,8 +94,8 @@ export default function InternalAnnouncements() {
                       </button>
                     </div>
                   </div>
-                  <div className="slider-content w-[53%]">
-                    <img src={'https://placehold.co/140x48'} className="mb-[24px]" />
+                  <div className="w-[53%]">
+                    <img src="https://placehold.co/140x48" className="mb-[24px]" />
                     <p
                       className="text-[#404042] text-[16px] font-normal leading-[24px] overflow-hidden"
                       style={{
@@ -122,6 +123,8 @@ export default function InternalAnnouncements() {
           ></div>
         </div>
       </div>
+
+      {/* Global pagination styling */}
       <style jsx global>{`
         .internal-announcement-slider .swiper-pagination-bullet {
           background-color: #a6a29f;
