@@ -20,7 +20,7 @@ export default function EmployeeSpotlight() {
   if (!isClient) return null;
 
   return (
-    <div className="employee-spotlight-slider w-full p-4 pb-[2.375rem] bg-white border border-black float-right">
+    <div className="employee-spotlight-slider w-full p-4 pb-[2.375rem] bg-white border float-right">
       {/* Header */}
       <div className="flex items-center justify-between pb-4 mb-[1.875rem] border-b border-[#e6e7f2]">
         <h2 className="text-[#164772] text-[1.25rem] font-bold leading-[28px]">
