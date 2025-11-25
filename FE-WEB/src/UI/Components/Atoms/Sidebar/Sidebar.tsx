@@ -4,9 +4,13 @@ import React, { useState } from 'react';
 
 const navItems = ['Inbox', 'Starred', 'Send email', 'Drafts'];
 
-export default function Sidebar() {
+type SidebarProps = {
+  activeIndex: number;
+  onChange: (index: number) => void;
+};
+
+export default function Sidebar({ activeIndex, onChange }: SidebarProps) {
   const [open, setOpen] = useState(false);
-  const [activeIndex, setActiveIndex] = useState(0);
 
   return (
     // hidden on small screens
@@ -17,7 +21,7 @@ export default function Sidebar() {
         background: 'linear-gradient(358deg, #502C84 -2.83%, #164772 93.61%)',
       }}
     >
-      <div className="relative  h-16">
+      <div className="relative h-16">
         <button
           onClick={() => setOpen((prev) => !prev)}
           aria-label={open ? 'Collapse sidebar' : 'Expand sidebar'}
@@ -50,7 +54,7 @@ export default function Sidebar() {
           return (
             <button
               key={text}
-              onClick={() => setActiveIndex(index)}
+              onClick={() => onChange(index)}
               className={[
                 'group flex items-center text-sm font-medium transition-colors rounded-[0.5rem] h-[3.5rem]',
                 // open vs collapsed: width + alignment + gap
@@ -63,7 +67,7 @@ export default function Sidebar() {
               <span
                 className={[
                   'flex items-center justify-center',
-                  'w-6 h-6',
+                  'w-6 h-6', // 1.5rem x 1.5rem
                   'flex-shrink-0',
                   isActive ? 'text-[#0B2741]' : 'text-[#EDF4FB]',
                 ].join(' ')}
@@ -109,7 +113,7 @@ function ArrowCircleIcon({ className }: { className?: string }) {
   );
 }
 
-/** Your new grid icon, adapted to use currentColor so we can style it via Tailwind */
+/** Grid icon uses currentColor so Tailwind classes can control its color */
 function GridIcon() {
   return (
     <svg className="w-6 h-6" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 21 20" fill="none">
