@@ -26,6 +26,7 @@ import Breadcrumb from './UI/Components/Atoms/Navigation/Breadcrumb';
 // import HeroCanvas from './UI/Components/Organisms/HeroCanvas';
 import LoginPage from './UI/Components/Molecules/LogIn/LogIn';
 import DashBoard from './UI/Components/Organisms/DashBoard/DashBoard';
+import Sidebar from './UI/Components/Atoms/Sidebar/Sidebar';
 
 import HeaderExample from './UI/Components/Molecules/Header/Example';
 import GreetingComponent from './UI/Components/Organisms/DashBoard/GreetingComponent';
@@ -170,7 +171,9 @@ const Layout = ({ page }: LayoutProps): JSX.Element => {
               <MyTask />
             </div>
 
-            <>{/* <Sidebar /> */}</>
+            <>
+              <Sidebar />
+            </>
 
             <main>
               <div id="content">
