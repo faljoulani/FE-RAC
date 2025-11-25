@@ -8,8 +8,6 @@ import 'swiper/css';
 import 'swiper/css/pagination';
 import 'swiper/css/navigation';
 
-import InternalAnnouncementSlider from './InternalAnnouncements.styles';
-
 export default function InternalAnnouncements() {
   const prevRef = useRef<HTMLDivElement | null>(null);
   const nextRef = useRef<HTMLDivElement | null>(null);
@@ -22,8 +20,8 @@ export default function InternalAnnouncements() {
   if (!isClient) return null;
 
   return (
-    <InternalAnnouncementSlider>
-      <div className="internal-announcement-slider w-full p-[1.5rem] bg-white border border-black">
+    <div className="internal-announcement-slider">
+      <div className="w-full p-[1.5rem] bg-white border">
         <div className="slider-header flex items-center justify-between pb-[1rem] mb-[1.875rem] border-b border-[#e6e7f2]">
           <h2 className="slider-title text-[#164772] text-[1.25rem] font-bold leading-[28px]">
             Internal Announcements
@@ -122,38 +120,38 @@ export default function InternalAnnouncements() {
             ref={paginationRef}
             className="swiper-pagination !left-0 !top-0 w-[3rem] flex flex-col items-center justify-between gap-[0.75rem] !transform-none"
           ></div>
-          <style>
-            {`
-              .swiper-pagination-bullet {
-                background-color: #a6a29f;
-                width: 0.375rem;
-                height: 0.375rem;
-                border-radius: 50%;
-                opacity: 1;
-                margin: 0 !important;
-                transition: 0.3s ease;
-              }
-              .swiper-pagination-bullet-active {
-                position: relative;
-                background-color: #1f619b;
-                width: 1rem;
-                height: 1rem;
-              }
-              .swiper-pagination-bullet-active::before {
-                content: '';
-                position: absolute;
-                top: 50%;
-                left: 50%;
-                transform: translate(-50%, -50%);
-                width: 0.6rem;
-                height: 0.6rem;
-                border-radius: 50%;
-                border: 3px solid #ffffff;
-              }
-            `}
-          </style>
         </div>
       </div>
-    </InternalAnnouncementSlider>
+      <style jsx global>{`
+        .internal-announcement-slider .swiper-pagination-bullet {
+          background-color: #a6a29f;
+          width: 0.375rem;
+          height: 0.375rem;
+          border-radius: 50%;
+          opacity: 1;
+          margin: 0 !important;
+          transition: 0.3s ease;
+        }
+
+        .internal-announcement-slider .swiper-pagination-bullet-active {
+          position: relative;
+          background-color: #1f619b;
+          width: 1rem;
+          height: 1rem;
+        }
+
+        .internal-announcement-slider .swiper-pagination-bullet-active::before {
+          content: '';
+          position: absolute;
+          top: 50%;
+          left: 50%;
+          transform: translate(-50%, -50%);
+          width: 0.6rem;
+          height: 0.6rem;
+          border-radius: 50%;
+          border: 3px solid #ffffff;
+        }
+      `}</style>
+    </div>
   );
 }
