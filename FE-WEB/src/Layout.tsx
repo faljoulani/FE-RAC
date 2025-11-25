@@ -170,13 +170,13 @@ const Layout = ({ page }: LayoutProps): JSX.Element => {
 
               {/* Login + dashboard */}
               {/* <LoginPage />
-              <DashBoard /> */}
+        <DashBoard /> */}
 
               {/* Inner content section */}
               {/* <div className="p-8 bg-gray-100 flex-1">
-                <NewsSection onViewAll={() => alert('View All clicked')} />
-                <MyTask />
-              </div> */}
+          <NewsSection onViewAll={() => alert('View All clicked')} />
+          <MyTask />
+        </div> */}
             </div>
           </div>
         )}
