@@ -15,7 +15,7 @@ import Scripts from 'src/Scripts';
 // import Tabs, { Tab } from './UI/Components/Atoms/TabItem/Tabs';
 // import Breadcrumb from './UI/Components/Atoms/Navigation/Breadcrumb';
 // import LoginPage from './UI/Components/Molecules/LogIn/LogIn';
-// import DashBoard from './UI/Components/Organisms/DashBoard/DashBoard';
+import DashBoard from './UI/Components/Organisms/DashBoard/DashBoard';
 import Sidebar from './UI/Components/Atoms/Sidebar/Sidebar';
 
 import HeaderExample from './UI/Components/Molecules/Header/Example';
@@ -181,6 +181,8 @@ const Layout = ({ page }: LayoutProps): JSX.Element => {
                 <div className="text-sm text-[#303231] leading-relaxed">
                   {sidebarContent[activeSidebarIndex]}
                 </div>
+
+                <DashBoard />
 
                 {/* 👉 Example: if you want Inbox to show real components */}
                 {/* {activeSidebarIndex === 0 && (

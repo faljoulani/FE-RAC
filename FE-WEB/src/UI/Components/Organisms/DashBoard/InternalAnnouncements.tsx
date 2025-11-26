@@ -33,10 +33,10 @@ export default function InternalAnnouncements() {
         {/* Slider */}
         <div className="relative mx-auto">
           {/* Navigation */}
-          <div className="absolute bottom-0 left-0 flex flex-col items-center justify-center gap-[0.75rem] z-10">
+          <div className="absolute bottom-0 right-0 flex items-center justify-center gap-[0.75rem] z-10">
             <div
               ref={prevRef}
-              className="h-[3rem] w-[3rem] text-[1.5rem] flex items-center justify-center border border-[#4b8cc7] rounded-[12.5rem] rotate-90 cursor-pointer"
+              className="h-[3rem] w-[3rem] text-[1.5rem] flex items-center justify-center border border-[#4b8cc7] rounded-[12.5rem] cursor-pointer"
             >
               <svg width="20" height="20" viewBox="0 0 24 24">
                 <path d="M15 18l-6-6 6-6" stroke="currentColor" strokeWidth={2} fill="none" />
@@ -44,7 +44,7 @@ export default function InternalAnnouncements() {
             </div>
             <div
               ref={nextRef}
-              className="h-[3rem] w-[3rem] text-[1.5rem] flex items-center justify-center border border-[#4b8cc7] rounded-[12.5rem] rotate-90 cursor-pointer"
+              className="h-[3rem] w-[3rem] text-[1.5rem] flex items-center justify-center border border-[#4b8cc7] rounded-[12.5rem] cursor-pointer"
             >
               <svg width="20" height="20" viewBox="0 0 24 24">
                 <path d="M9 6l6 6-6 6" stroke="currentColor" strokeWidth={2} fill="none" />
@@ -54,7 +54,7 @@ export default function InternalAnnouncements() {
 
           {/* Swiper */}
           <Swiper
-            direction="vertical"
+            direction="horizontal"
             modules={[Navigation, Pagination]}
             spaceBetween={20}
             navigation={{
@@ -70,32 +70,31 @@ export default function InternalAnnouncements() {
               swiper.params.navigation.nextEl = nextRef.current;
               swiper.params.pagination.el = paginationRef.current;
             }}
-            className="static w-full h-[500px] rounded-none !pl-[65px]"
+            className="static w-[500px] h-[500px] rounded-none"
           >
             {slides.map((text: string, index: number) => (
               <SwiperSlide
                 key={index}
                 className="bg-white h-[18.75rem] flex items-center justify-center text-white text-[1.25rem] font-bold"
               >
-                <div className="flex h-full w-full gap-[16px]">
+                <div className="flex flex-col h-full w-full gap-[16px]">
                   <div
-                    className="relative flex items-end p-[34px_24px] w-[45%]"
-                    style={{ backgroundImage: "url('https://placehold.co/282x447')" }}
+                    className="swiper-slide-img relative flex items-end h-[230px] p-[20px]"
+                    style={{ backgroundImage: "url('https://placehold.co/530x230')" }}
                   >
-                    <div className="flex flex-col items-start gap-[20px] w-[90%]">
+                    <div className="flex flex-col items-start gap-[16px] w-[90%]">
                       <span className="text-white text-[12px] font-normal leading-[16px]">
                         Tue March 18, 2025
                       </span>
-                      <h4 className="text-white text-[24px] font-bold leading-[32px]">
-                        🚀 New Employee App – Trial Version
+                      <h4 className="text-white text-[18px] font-bold leading-[16px]">
+                        New Employee App – Trial Version
                       </h4>
                       <button className="bg-[#2574bb] text-[#edf4fb] text-[14px] font-bold leading-[24px] flex min-w-[96px] py-[8px] px-[16px] items-center justify-center gap-[8px]">
                         Download Now
                       </button>
                     </div>
                   </div>
-                  <div className="w-[53%]">
-                    <img src="https://placehold.co/140x48" className="mb-[24px]" />
+                  <div>
                     <p
                       className="text-[#404042] text-[16px] font-normal leading-[24px] overflow-hidden"
                       style={{
@@ -119,7 +118,7 @@ export default function InternalAnnouncements() {
           {/* Pagination */}
           <div
             ref={paginationRef}
-            className="swiper-pagination !left-0 !top-0 w-[3rem] flex flex-col items-center justify-between gap-[0.75rem] !transform-none"
+            className="swiper-pagination !w-auto !left-0 !bottom-0 !top-[unset] !right-[unset] flex items-center justify-between gap-[0.75rem] !transform-none"
           ></div>
         </div>
       </div>
@@ -153,6 +152,17 @@ export default function InternalAnnouncements() {
           height: 0.6rem;
           border-radius: 50%;
           border: 3px solid #ffffff;
+        }
+
+        .internal-announcement-slider .swiper-slide-img::before {
+          content: '';
+          position: absolute;
+          width: 0;
+          height: 0;
+          right: 0;
+          bottom: 0;
+          border-top: 50px solid transparent;
+          border-right: 50px solid #ffffff;
         }
       `}</style>
     </div>

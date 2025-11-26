@@ -16,13 +16,13 @@ export default function DashBoard() {
           <Grid size="grow">Quick Actions</Grid>
           <Grid size={3}>Weather</Grid>
         </Grid>
-        <Grid size={6}>
+        <Grid size={7}>
           <Stack spacing={2}>
             <div>My Tasks (24)</div>
             <div>Small Cards</div>
           </Stack>
         </Grid>
-        <Grid size={6}>
+        <Grid size={5}>
           <InternalAnnouncements />
         </Grid>
         <Grid size={6}>
