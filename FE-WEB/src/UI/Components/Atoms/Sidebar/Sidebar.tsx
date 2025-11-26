@@ -15,7 +15,7 @@ export default function Sidebar({ activeIndex, onChange }: SidebarProps) {
   return (
     // hidden on small screens
     <aside
-      className={`hidden md:flex relative z-30 h-screen flex-col text-white transition-[width] duration-300 ease-in-out
+      className={`hidden md:flex relative z-30  flex-col text-white transition-[width] duration-300 ease-in-out
       ${open ? 'w-60' : 'w-[6.3125rem]'}`}
       style={{
         background: 'linear-gradient(358deg, #502C84 -2.83%, #164772 93.61%)',
