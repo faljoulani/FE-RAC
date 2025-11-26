@@ -5,7 +5,6 @@ import { withSamlAuth, ApiReq, ApiRes } from '../../../../lib/authHandler';
 import type { SamlUser } from '../../../../lib/saml';
 
 const callbackHandler: NextApiHandler = withSamlAuth((req: ApiReq, res: ApiRes) => {
-  // 🔔 Log that the callback was hit + full URL
   const host = req.headers.host || '';
   const proto = (req.headers['x-forwarded-proto'] as string) || 'http';
   const fullUrl = `${proto}://${host}${req.url || ''}`;
@@ -14,11 +13,19 @@ const callbackHandler: NextApiHandler = withSamlAuth((req: ApiReq, res: ApiRes) 
   console.log('🎯 [SAML] Method:', req.method);
   console.log('🎯 [SAML] Full callback URL:', fullUrl);
 
-  // (optional) still log raw SAMLResponse for debugging:
   const samlResponse = (req.body as any)?.SAMLResponse;
+
   if (samlResponse) {
-    console.log('📩 [SAML] Raw SAMLResponse (base64, first 300 chars):');
-    console.log(String(samlResponse).slice(0, 300));
+    console.log('📩 [SAML] Raw SAMLResponse (base64, first 200 chars):');
+    console.log(String(samlResponse).slice(0, 200));
+
+    try {
+      const xml = Buffer.from(String(samlResponse), 'base64').toString('utf8');
+      console.log('📄 [SAML] Decoded SAML Response XML (first 2000 chars):');
+      console.log(xml.slice(0, 2000));
+    } catch (e) {
+      console.error('❌ [SAML] Failed to decode SAMLResponse base64:', e);
+    }
   } else {
     console.log('⚠️ [SAML] No SAMLResponse found on req.body');
   }

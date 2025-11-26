@@ -19,6 +19,8 @@ export function initSaml() {
 
   const { SAML_ENTRY_POINT, SAML_ISSUER, SAML_CALLBACK_URL, SAML_CERT } = process.env;
 
+  console.log('[SAML] raw env SAML_CERT length =', (process.env.SAML_CERT || '').length);
+
   if (!SAML_ENTRY_POINT || !SAML_ISSUER || !SAML_CALLBACK_URL || !SAML_CERT) {
     console.error('[SAML] Missing required env vars', {
       hasEntryPoint: !!SAML_ENTRY_POINT,
@@ -34,19 +36,25 @@ export function initSaml() {
   const issuer = SAML_ISSUER as string;
   const callbackUrl = SAML_CALLBACK_URL as string;
 
-  // normalize env-stored certificate (with \n inside .env)
-  // normalize env-stored certificate (with \n inside .env)
-  const idpCertRaw = (SAML_CERT as string)
-    .replace(/\r/g, '') // remove \r if any
-    .trim(); // remove leading/trailing whitespace
+  // ───────── Normalize IdP certificate ─────────
+  // 1) Remove CR and trim
+  let idpCertRaw = (SAML_CERT as string).replace(/\r/g, '').trim();
 
-  const idpCert = idpCertRaw.includes('\\n') ? idpCertRaw.replace(/\\n/g, '\n') : idpCertRaw;
+  // 2) If PEM headers are present, strip them and all whitespace -> pure base64
+  if (idpCertRaw.includes('BEGIN CERTIFICATE')) {
+    idpCertRaw = idpCertRaw
+      .replace(/-----BEGIN CERTIFICATE-----/g, '')
+      .replace(/-----END CERTIFICATE-----/g, '')
+      .replace(/\s+/g, '');
+  }
 
-  console.log('[SAML] Using IdP cert from env, length =', idpCert.length);
+  const idpCert = idpCertRaw;
 
-  // helpful log
-  console.log('[SAML] Using IdP cert from env, length =', idpCert.length);
-  debugger;
+  console.log('[SAML] Using IdP cert from env (base64 only)');
+  console.log('       length       =', idpCert.length);
+  console.log('       starts with  =', idpCert.slice(0, 30));
+  console.log('       ends with    =', idpCert.slice(-30));
+
   const signonVerify = (profile: Profile | null, done: VerifiedCallback) => {
     if (!profile) {
       return done(new Error('Empty SAML profile received from IdP'));
@@ -85,19 +93,28 @@ export function initSaml() {
     console.log('🔓 SAML logout profile:', profile);
     return done(null, true as any);
   };
+
+  const rawCert = (SAML_CERT as string).replace(/\r/g, '').trim();
+
+  console.log('[SAML] Using IdP cert (PEM) length =', rawCert.length);
+  console.log('[SAML] PEM starts with:', rawCert.slice(0, 40));
+  console.log('[SAML] PEM ends with:', rawCert.slice(-40));
+
   const samlStrategy = new SamlStrategy(
     {
       entryPoint,
       issuer,
       callbackUrl,
-      idpCert: idpCert,
-      cert: idpCert,
+
+      idpCert: rawCert,
+      cert: rawCert,
+
       audience: issuer,
       identifierFormat: null,
       disableRequestedAuthnContext: true,
       validateInResponseTo: 'never',
       wantAssertionsSigned: true,
-      wantAuthnResponseSigned: true,
+      wantAuthnResponseSigned: false,
     } as any,
     signonVerify as any,
     logoutVerify as any
