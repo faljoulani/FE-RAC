@@ -3,7 +3,7 @@
  */
 import React, { JSX, useState } from 'react';
 import Head from 'next/head';
-import { Field, DesignLibrary, Page } from '@sitecore-content-sdk/nextjs';
+import { Field, DesignLibrary, Page, Placeholder } from '@sitecore-content-sdk/nextjs';
 // import { Field, DesignLibrary, Page, Placeholder } from '@sitecore-content-sdk/nextjs';
 import Scripts from 'src/Scripts';
 // import RadioButton from './UI/Components/Atoms/RadioButton';
@@ -19,6 +19,7 @@ import DashBoard from './UI/Components/Organisms/DashBoard/DashBoard';
 import Sidebar from './UI/Components/Atoms/Sidebar/Sidebar';
 
 import HeaderExample from './UI/Components/Molecules/Header/Example';
+import LoginPage from './UI/Components/Molecules/LogIn/LogIn';
 // import GreetingComponent from './UI/Components/Organisms/DashBoard/GreetingComponent';
 // import avatar from './assets/imgs/Avatar.png';
 // import icon from './assets/imgs/clipboard-tick.svg';
@@ -85,7 +86,7 @@ const Layout = ({ page }: LayoutProps): JSX.Element => {
       This is the <span className="font-semibold">Send email</span> area – e.g. a compose form.
     </p>,
     <p key="drafts">
-      These are your <span className="font-semibold">Drafts</span> – list saved drafts here.
+      <LoginPage />
     </p>,
   ];
 
@@ -184,6 +185,9 @@ const Layout = ({ page }: LayoutProps): JSX.Element => {
 
                 <DashBoard />
 
+                <div id="content">
+                  {route && <Placeholder name="headless-main" rendering={route} />}
+                </div>
                 {/* 👉 Example: if you want Inbox to show real components */}
                 {/* {activeSidebarIndex === 0 && (
                   <>

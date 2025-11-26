@@ -64,12 +64,22 @@ export function withSamlAuth(
 
     try {
       await applySamlMiddlewares(apiReq, apiRes);
-      debugger;
       return handler(apiReq, apiRes);
     } catch (err) {
       console.error('SAML auth handler error:', err);
+
       if (!apiRes.headersSent) {
-        apiRes.status(500).json({ error: 'Internal server error' });
+        const details = err instanceof Error ? err.message : String(err);
+
+        // show details in dev so we know exactly what broke
+        if (process.env.NODE_ENV !== 'production') {
+          return apiRes.status(500).json({
+            error: 'Internal server error',
+            details,
+          });
+        }
+
+        return apiRes.status(500).json({ error: 'Internal server error' });
       }
     }
   };
