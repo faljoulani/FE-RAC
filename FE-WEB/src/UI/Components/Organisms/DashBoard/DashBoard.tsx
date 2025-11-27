@@ -14,7 +14,7 @@ export default function DashBoard() {
   return (
     <div>
       DashBoard
-      <Grid container spacing={1} rowSpacing={1} columnSpacing={{ xs: 1, sm: 2, md: 3 }}>
+      <Grid container spacing={1} rowSpacing={3} columnSpacing={{ xs: 1, sm: 2, md: 3 }}>
         <Grid container size={12}>
           <Grid size="grow">
             <GreetingComponent />
