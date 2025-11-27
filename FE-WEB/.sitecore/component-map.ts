@@ -4,8 +4,10 @@ import { Form } from '@sitecore-content-sdk/nextjs';
 // end of built-in components
 
 // Components imported from the app itself
+import * as RichText from 'src/components/RichText';
 import * as CompanySection from 'src/components/Variants/CompanySection';
 import * as SurveyResultList from 'src/components/TestFolder/SurveyResultList';
+
 import * as CardStatic from 'src/components/TestFolder/CardStatic';
 import * as TermsOfUse from 'src/components/Scaffold/TermsOfUse';
 import * as Survey from 'src/components/Scaffold/Survey';
@@ -23,6 +25,7 @@ export const componentMap = new Map<string, NextjsContentSdkComponent>([
   ['BYOCWrapper', BYOCWrapper],
   ['FEaaSWrapper', FEaaSWrapper],
   ['Form', Form],
+  ['RichText', RichText],
   ['CompanySection', CompanySection],
   ['TermsOfUse', TermsOfUse],
   ['SurveyResultList', SurveyResultList],
