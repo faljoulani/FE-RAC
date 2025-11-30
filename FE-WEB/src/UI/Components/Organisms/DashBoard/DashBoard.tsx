@@ -14,7 +14,7 @@ import GreetingComponent from './GreetingComponent';
 
 export default function DashBoard() {
   return (
-    <div>
+    <div className="container p-0">
       <section className="flex flex-col gap-6 mb-6 lg:flex-row">
         {/* Greeting */}
         <div className="w-full lg:flex-[1.4]">
@@ -57,28 +57,27 @@ export default function DashBoard() {
           className="
             w-full order-2
             lg:order-3
-            lg:flex-none lg:w-[18rem] lg:shrink-0
+            lg:flex-[1.8] lg:shrink-0
           "
         >
-          {/* Replace with your real Weather component */}
           Weather
         </div>
       </section>
       <section className="flex flex-col gap-6 mb-6 lg:flex-row">
-        <div className="w-full flex-none md:basis-7/12 md:w-7/12">
+        <div className="w-full lg:basis-7/12 lg:w-7/12">
           <MyTask />
           <FlightToolsRow />
         </div>
-        <div className="w-full flex-none md:basis-5/12 md:w-5/12">
+        <div className="w-full lg:basis-5/12 lg:w-5/12">
           <InternalAnnouncements />
         </div>
       </section>
       <section className="flex flex-col gap-6 mb-6 lg:flex-row">
-        <div className="w-full flex-none md:basis-1/2 md:w-1/2">
+        <div className="w-full lg:basis-1/2 lg:w-1/2 overflow-hidden">
           {/* <EmployeeSpotlight /> */}
-          {/* <NewsSection /> */}
+          <NewsSection />
         </div>
-        <div className="w-full flex-none md:basis-1/2 md:w-1/2">
+        <div className="w-full lg:basis-1/2 lg:w-1/2">
           <NewsSection />
         </div>
       </section>

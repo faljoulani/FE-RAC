@@ -7,7 +7,6 @@ import { Form } from '@sitecore-content-sdk/nextjs';
 import * as RichText from 'src/components/RichText';
 import * as CompanySection from 'src/components/Variants/CompanySection';
 import * as SurveyResultList from 'src/components/TestFolder/SurveyResultList';
-
 import * as CardStatic from 'src/components/TestFolder/CardStatic';
 import * as TermsOfUse from 'src/components/Scaffold/TermsOfUse';
 import * as Survey from 'src/components/Scaffold/Survey';
@@ -19,6 +18,7 @@ import * as NEWS from 'src/components/Scaffold/NEWS';
 import * as EmployeeSpotlight from 'src/components/Scaffold/EmployeeSpotlight';
 import * as CompanyIntroduction from 'src/components/Scaffold/CompanyIntroduction';
 import * as Announcements from 'src/components/Scaffold/Announcements';
+
 
 // Components must be registered within the map to match the string key with component name in Sitecore
 export const componentMap = new Map<string, NextjsContentSdkComponent>([
@@ -44,4 +44,3 @@ export const componentMap = new Map<string, NextjsContentSdkComponent>([
 ]);
 
 export default componentMap;
-

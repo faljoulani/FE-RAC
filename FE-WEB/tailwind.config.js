@@ -7,6 +7,17 @@ module.exports = {
     './src/**/*.{js,jsx,ts,tsx,mdx}',
   ],
   theme: {
+    container: {
+      center: true, // centers the container automatically
+      padding: '1rem', // default horizontal padding
+      screens: {
+        sm: '540px', // small
+        md: '720px', // medium
+        lg: '960px', // large
+        xl: '1140px', // extra large
+        '2xl': '1400px', // optional
+      },
+    },
     extend: {
       fontFamily: {
         frutiger: ['"Frutiger LT Arabic"', 'system-ui', 'sans-serif'],
@@ -124,4 +135,3 @@ module.exports = {
   },
   plugins: [],
 };
-

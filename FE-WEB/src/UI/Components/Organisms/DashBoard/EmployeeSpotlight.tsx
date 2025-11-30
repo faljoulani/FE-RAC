@@ -20,7 +20,7 @@ export default function EmployeeSpotlight() {
   if (!isClient) return null;
 
   return (
-    <div className="employee-spotlight-slider w-full p-4 pb-[2.375rem] bg-white border float-right">
+    <div className="employee-spotlight-slider w-full p-4 pb-[2.375rem] bg-white border">
       {/* Header */}
       <div className="flex items-center justify-between pb-4 mb-[1.875rem] border-b border-[#e6e7f2]">
         <h2 className="text-[#164772] text-[1.25rem] font-bold leading-[28px]">
@@ -30,7 +30,7 @@ export default function EmployeeSpotlight() {
       </div>
 
       {/* Slider Wrapper */}
-      <div className="relative mx-auto">
+      <div className="relative overflow-hidden">
         {/* Navigation */}
         <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 flex items-center justify-between flex-row gap-3 w-full z-[1000]">
           <div
@@ -55,6 +55,11 @@ export default function EmployeeSpotlight() {
         <Swiper
           slidesPerView={3}
           centeredSlides={true}
+          breakpoints={{
+            640: { slidesPerView: 1 },
+            768: { slidesPerView: 2 },
+            1024: { slidesPerView: 3 },
+          }}
           modules={[Navigation, Pagination]}
           navigation={{
             prevEl: prevRef.current,
