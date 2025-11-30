@@ -21,9 +21,9 @@ export default function InternalAnnouncements() {
 
   return (
     <div className="internal-announcement-slider">
-      <div className="w-full p-[1.5rem] bg-white border">
+      <div className="w-full p-[1.5rem] bg-white max-sm:bg-transparent">
         {/* Header */}
-        <div className="flex items-center justify-between pb-[1rem] mb-[1.875rem] border-b border-[#e6e7f2]">
+        <div className="flex items-center justify-between pb-[1rem] mb-[1.875rem] border-b border-[#e6e7f2] max-sm:mb-0">
           <h2 className="text-[#164772] text-[1.25rem] font-bold leading-[28px]">
             Internal Announcements
           </h2>
@@ -33,7 +33,7 @@ export default function InternalAnnouncements() {
         {/* Slider */}
         <div className="relative mx-auto">
           {/* Navigation */}
-          <div className="absolute bottom-0 right-0 flex items-center justify-center gap-[0.75rem] z-10">
+          <div className="absolute bottom-0 right-0 flex items-center justify-center gap-[0.75rem] z-10 max-sm:hidden">
             <div
               ref={prevRef}
               className="h-[3rem] w-[3rem] text-[1.5rem] flex items-center justify-center border border-[#4b8cc7] rounded-[12.5rem] cursor-pointer"
@@ -70,7 +70,7 @@ export default function InternalAnnouncements() {
               swiper.params.navigation.nextEl = nextRef.current;
               swiper.params.pagination.el = paginationRef.current;
             }}
-            className="static w-[500px] h-[500px] rounded-none"
+            className="static w-[500px] h-[500px] rounded-none max-sm:!m-0 max-sm:w-[22rem] max-sm:h-auto"
           >
             {slides.map((text: string, index: number) => (
               <SwiperSlide
@@ -94,7 +94,7 @@ export default function InternalAnnouncements() {
                       </button>
                     </div>
                   </div>
-                  <div>
+                  <div className="max-sm:hidden">
                     <p
                       className="text-[#404042] text-[16px] font-normal leading-[24px] overflow-hidden"
                       style={{
@@ -118,7 +118,7 @@ export default function InternalAnnouncements() {
           {/* Pagination */}
           <div
             ref={paginationRef}
-            className="swiper-pagination !w-auto !left-0 !bottom-0 !top-[unset] !right-[unset] flex items-center justify-between gap-[0.75rem] !transform-none"
+            className="swiper-pagination !w-auto !left-0 !bottom-0 !top-[unset] !right-[unset] flex items-center justify-between gap-[0.75rem] !transform-none max-sm:hidden"
           ></div>
         </div>
       </div>
