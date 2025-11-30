@@ -2,7 +2,6 @@
 import passport from 'passport';
 import { Strategy as SamlStrategy, Profile } from '@node-saml/passport-saml';
 
-// Local definition instead of importing from internal /lib/types
 type VerifiedCallback = (err: any, user?: any, info?: any) => void;
 
 let initialized = false;
@@ -20,29 +19,50 @@ export function initSaml() {
 
   const { SAML_ENTRY_POINT, SAML_ISSUER, SAML_CALLBACK_URL, SAML_CERT } = process.env;
 
+  console.log('[SAML] raw env SAML_CERT length =', (process.env.SAML_CERT || '').length);
+
   if (!SAML_ENTRY_POINT || !SAML_ISSUER || !SAML_CALLBACK_URL || !SAML_CERT) {
+    console.error('[SAML] Missing required env vars', {
+      hasEntryPoint: !!SAML_ENTRY_POINT,
+      hasIssuer: !!SAML_ISSUER,
+      hasCallbackUrl: !!SAML_CALLBACK_URL,
+      hasCert: !!SAML_CERT,
+    });
+
     throw new Error('Missing SAML env vars (ENTRY_POINT / ISSUER / CALLBACK_URL / CERT)');
   }
 
-  // Explicit string casts (we already validated that they exist)
   const entryPoint = SAML_ENTRY_POINT as string;
   const issuer = SAML_ISSUER as string;
   const callbackUrl = SAML_CALLBACK_URL as string;
 
-  // 👇 Normalize certificate in case it's stored with '\n' in env
-  const idpCertRaw = SAML_CERT as string;
-  const idpCert = idpCertRaw.includes('\\n') ? idpCertRaw.replace(/\\n/g, '\n') : idpCertRaw;
+  // ───────── Normalize IdP certificate ─────────
+  // 1) Remove CR and trim
+  let idpCertRaw = (SAML_CERT as string).replace(/\r/g, '').trim();
+
+  // 2) If PEM headers are present, strip them and all whitespace -> pure base64
+  if (idpCertRaw.includes('BEGIN CERTIFICATE')) {
+    idpCertRaw = idpCertRaw
+      .replace(/-----BEGIN CERTIFICATE-----/g, '')
+      .replace(/-----END CERTIFICATE-----/g, '')
+      .replace(/\s+/g, '');
+  }
+
+  const idpCert = idpCertRaw;
+
+  console.log('[SAML] Using IdP cert from env (base64 only)');
+  console.log('       length       =', idpCert.length);
+  console.log('       starts with  =', idpCert.slice(0, 30));
+  console.log('       ends with    =', idpCert.slice(-30));
 
   const signonVerify = (profile: Profile | null, done: VerifiedCallback) => {
     if (!profile) {
       return done(new Error('Empty SAML profile received from IdP'));
     }
 
-    // 🔍 Log everything Azure sends (claims)
     console.log('🔐 Full SAML Profile from Azure AD:');
     console.dir(profile, { depth: null });
 
-    // Common Azure AD claims
     const email =
       (profile['http://schemas.xmlsoap.org/ws/2005/05/identity/claims/emailaddress'] as string) ||
       (profile.nameID as string);
@@ -69,21 +89,32 @@ export function initSaml() {
     return done(null, user);
   };
 
-  // Needed by current @node-saml/passport-saml types
   const logoutVerify = (profile: Profile | null, done: VerifiedCallback) => {
     console.log('🔓 SAML logout profile:', profile);
     return done(null, true as any);
   };
 
-  // 🔧 Build the strategy separately and cast to any to avoid express type conflict
+  const rawCert = (SAML_CERT as string).replace(/\r/g, '').trim();
+
+  console.log('[SAML] Using IdP cert (PEM) length =', rawCert.length);
+  console.log('[SAML] PEM starts with:', rawCert.slice(0, 40));
+  console.log('[SAML] PEM ends with:', rawCert.slice(-40));
+
   const samlStrategy = new SamlStrategy(
     {
       entryPoint,
       issuer,
       callbackUrl,
-      idpCert, // ✅ use idpCert (NOT cert)
+
+      idpCert: rawCert,
+      cert: rawCert,
+
+      audience: issuer,
       identifierFormat: null,
       disableRequestedAuthnContext: true,
+      validateInResponseTo: 'never',
+      wantAssertionsSigned: true,
+      wantAuthnResponseSigned: false,
     } as any,
     signonVerify as any,
     logoutVerify as any

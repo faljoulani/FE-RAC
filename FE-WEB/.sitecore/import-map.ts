@@ -4,6 +4,7 @@ import { combineImportEntries, defaultImportEntries } from '@sitecore-content-sd
 // end of built-in imports
 
 import React from 'react';
+import { RichText } from '@sitecore-jss/sitecore-jss-nextjs';
 import TermsOfUseHeader from 'src/UI/Components/TestComponents/Terms';
 import PrivacyPolicyHeader from 'src/UI/Components/TestComponents/Privacy';
 import CardStaticUI from 'src/UI/Components/TestComponents/CardStaticUI';
@@ -13,6 +14,12 @@ const importMap = [
     module: 'react',
     exports: [
       { name: 'default', value: React },
+    ]
+  },
+  {
+    module: '@sitecore-jss/sitecore-jss-nextjs',
+    exports: [
+      { name: 'RichText', value: RichText },
     ]
   },
   {

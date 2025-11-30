@@ -33,7 +33,10 @@ export const NewsSection: React.FC<NewsSectionProps> = ({
   onViewAll,
 }) => {
   return (
-    <div className="bg-white overflow-clip relative rounded-[4px] w-full" data-node-id="2211:61974">
+    <div
+      className="bg-white overflow-clip relative rounded-[4px] w-full h-full"
+      data-node-id="2211:61974"
+    >
       {/* Header Section */}
       {/* Header Section */}
       <div className="w-full" data-node-id="2211:61975">

@@ -15,8 +15,6 @@ export default function HeaderExample() {
     <div>
       <Header onMenuClick={handleMenu} onSearchClick={handleSearch} />
 
-      <div className="h-40" />
-
       {/* Mobile preview (small width container) */}
       {/* <div className="max-w-[375px] border mt-8">
         <Header onMenuClick={handleMenu} onSearchClick={handleSearch} />

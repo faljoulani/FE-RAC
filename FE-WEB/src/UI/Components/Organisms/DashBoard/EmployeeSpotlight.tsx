@@ -74,9 +74,24 @@ export default function EmployeeSpotlight() {
           {slides.map((text: string, index: number) => (
             <SwiperSlide
               key={index}
-              className="!h-[18.75rem] bg-[#f87171] !flex items-center justify-center text-white text-[1.25rem] font-bold"
+              className="!h-[18.75rem] rounded-[4px] bg-white shadow-[0_4px_64px_rgba(0,0,0,0.13)]"
             >
-              <div>{text}</div>
+              <div className="w-full h-full p-4 flex flex-col items-center justify-between">
+                <img
+                  src={'https://placehold.co/150x150'}
+                  className="w-[150px] h-[150px] rounded-full"
+                  alt="image"
+                />
+                <h3 className="text-[#303231] text-center text-[16px] font-bold leading-[24px]">
+                  Abdullah Ahmad
+                </h3>
+                <h4 className="text-[#A6A29F] text-center text-[16px] font-normal leading-[24px]">
+                  Successfully achieved UX Design Profession...
+                </h4>
+                <span className="text-[#1F619B] text-[12px] font-normal leading-[16px]">
+                  CX Team
+                </span>
+              </div>
             </SwiperSlide>
           ))}
         </Swiper>
