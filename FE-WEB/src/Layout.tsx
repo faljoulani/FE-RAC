@@ -174,7 +174,7 @@ const Layout = ({ page }: LayoutProps): JSX.Element => {
               <HeaderExample />
 
               {/* Main content driven by sidebar selection */}
-              <div className="flex-1 p-8">
+              <div className="flex-1 md:p-8 p-2">
                 <h1 className="mb-4 text-2xl font-bold text-[#164772]">
                   {sidebarTitles[activeSidebarIndex] || 'Section'}
                 </h1>

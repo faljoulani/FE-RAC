@@ -15,9 +15,15 @@ import GreetingComponent from './GreetingComponent';
 export default function DashBoard() {
   return (
     <div>
-      <section className="flex flex-col gap-6 mb-6 lg:flex-row">
+      <section
+        className="
+    flex flex-col gap-6 mb-6  items-stretch
+    lg:flex-row lg:flex-wrap lg:items-stretch
+    overflow-x-hidden
+  "
+      >
         {/* Greeting */}
-        <div className="w-full lg:flex-[1.4]">
+        <div className="w-full flex-none lg:flex-[1.8]">
           <GreetingComponent
             avatarSrc={avatar.src}
             title={<>Good morning Ahmad 👋</>}
@@ -31,7 +37,7 @@ export default function DashBoard() {
         </div>
 
         {/* Quick Actions */}
-        <div className="w-full order-3 lg:order-2 lg:flex-[1.8]">
+        <div className="w-full flex-wrap lg:flex-[1.8] min-w-[260px]">
           <QuickActions headerLeft="Quick actions" headerActionLabel="View all">
             <QuickActionItem
               label="New request"
@@ -52,35 +58,21 @@ export default function DashBoard() {
           </QuickActions>
         </div>
 
-        {/* Weather – keeps its own reserved space on desktop */}
-        <div
+        {/* Weather */}
+        {/* <div
           className="
-            w-full order-2
-            lg:order-3
-            lg:flex-none lg:w-[18rem] lg:shrink-0
-          "
+      w-full flex-none lg:flex-[1.2] min-w-[220px]
+      h-[13.625rem]
+      rounded shadow-sm overflow-hidden
+      order-2 lg:order-3
+    "
+          style={{
+            background:
+              "linear-gradient(0deg, rgba(20, 3, 58, 0.75) 0%, rgba(20, 3, 58, 0.75) 100%), url('/path-to-image') lightgray 50% / cover no-repeat, #FFF",
+          }}
         >
-          {/* Replace with your real Weather component */}
           Weather
-        </div>
-      </section>
-      <section className="flex flex-col gap-6 mb-6 lg:flex-row">
-        <div className="w-full flex-none md:basis-7/12 md:w-7/12">
-          <MyTask />
-          <FlightToolsRow />
-        </div>
-        <div className="w-full flex-none md:basis-5/12 md:w-5/12">
-          <InternalAnnouncements />
-        </div>
-      </section>
-      <section className="flex flex-col gap-6 mb-6 lg:flex-row">
-        <div className="w-full flex-none md:basis-1/2 md:w-1/2">
-          {/* <EmployeeSpotlight /> */}
-          {/* <NewsSection /> */}
-        </div>
-        <div className="w-full flex-none md:basis-1/2 md:w-1/2">
-          <NewsSection />
-        </div>
+        </div> */}
       </section>
     </div>
   );

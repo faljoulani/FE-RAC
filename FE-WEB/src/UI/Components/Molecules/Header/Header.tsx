@@ -35,7 +35,7 @@ export default function Header({
           className="h-12 w-[6.4375rem] p-0 inline-flex items-center justify-start"
           onClick={() => (window.location.href = '/')}
         >
-          <img src={Logo?.src} alt="Rachub" className="h-12 w-auto object-contain" />
+          <img src={Logo?.src} alt="Rachub" className="h-12 w-full object-contain" />
         </button>
       </div>
 
