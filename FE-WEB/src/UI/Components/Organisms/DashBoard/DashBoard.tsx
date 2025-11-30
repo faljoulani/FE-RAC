@@ -14,10 +14,16 @@ import GreetingComponent from './GreetingComponent';
 
 export default function DashBoard() {
   return (
-    <div className="container p-0">
-      <section className="flex flex-col gap-6 mb-6 lg:flex-row">
+    <div>
+      <section
+        className="
+    flex flex-col gap-6 mb-6  items-stretch
+    lg:flex-row lg:flex-wrap lg:items-stretch
+    overflow-x-hidden
+  "
+      >
         {/* Greeting */}
-        <div className="w-full lg:flex-[1.4]">
+        <div className="w-full flex-none lg:flex-[1.8]">
           <GreetingComponent
             avatarSrc={avatar.src}
             title={<>Good morning Ahmad 👋</>}
@@ -31,7 +37,7 @@ export default function DashBoard() {
         </div>
 
         {/* Quick Actions */}
-        <div className="w-full order-3 lg:order-2 lg:flex-[1.8]">
+        <div className="w-full flex-wrap lg:flex-[1.8] min-w-[260px]">
           <QuickActions headerLeft="Quick actions" headerActionLabel="View all">
             <QuickActionItem
               label="New request"
@@ -52,13 +58,17 @@ export default function DashBoard() {
           </QuickActions>
         </div>
 
-        {/* Weather – keeps its own reserved space on desktop */}
+        {/* Weather */}
         <div
-          className="
-            w-full order-2
-            lg:order-3
-            lg:flex-[1.8] lg:shrink-0
-          "
+          className="w-full flex-none lg:flex-[1.2] min-w-[220px]
+               h-[13.625rem]
+               rounded shadow-sm overflow-hidden
+               order-2 lg:order-3
+             "
+          style={{
+            background:
+              "linear-gradient(0deg, rgba(20, 3, 58, 0.75) 0%, rgba(20, 3, 58, 0.75) 100%), url('/path-to-image') lightgray 50% / cover no-repeat, #FFF",
+          }}
         >
           Weather
         </div>
