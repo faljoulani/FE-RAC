@@ -56,7 +56,7 @@ async function applySamlMiddlewares(req: ApiReq, res: ApiRes) {
 
 // Wrap a Next API handler with SAML middlewares
 export function withSamlAuth(
-  handler: (req: ApiReq, res: ApiRes) => unknown | Promise<unknown>
+  handler: (req: ApiReq, res: ApiRes) => void | Promise<void>
 ): NextApiHandler {
   return async (req, res) => {
     const apiReq = req as ApiReq;
@@ -64,23 +64,26 @@ export function withSamlAuth(
 
     try {
       await applySamlMiddlewares(apiReq, apiRes);
-      return handler(apiReq, apiRes);
+      // Run the original handler, but don't return its value
+      await handler(apiReq, apiRes);
     } catch (err) {
       console.error('SAML auth handler error:', err);
 
       if (!apiRes.headersSent) {
         const details = err instanceof Error ? err.message : String(err);
 
-        // show details in dev so we know exactly what broke
         if (process.env.NODE_ENV !== 'production') {
-          return apiRes.status(500).json({
+          apiRes.status(500).json({
             error: 'Internal server error',
             details,
           });
+        } else {
+          apiRes.status(500).json({ error: 'Internal server error' });
         }
-
-        return apiRes.status(500).json({ error: 'Internal server error' });
       }
+
+      // Explicitly end the function in all cases
+      return;
     }
   };
 }

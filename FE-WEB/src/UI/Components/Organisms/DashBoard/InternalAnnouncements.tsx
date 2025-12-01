@@ -66,9 +66,9 @@ export default function InternalAnnouncements() {
               clickable: true,
             }}
             onBeforeInit={(swiper) => {
-              swiper.params.navigation.prevEl = prevRef.current;
-              swiper.params.navigation.nextEl = nextRef.current;
-              swiper.params.pagination.el = paginationRef.current;
+              // swiper.params.navigation.prevEl = prevRef.current;
+              // swiper.params.navigation.nextEl = nextRef.current;
+              // swiper.params.pagination.el = paginationRef.current;
             }}
             className="static w-[500px] h-[500px] rounded-none"
           >

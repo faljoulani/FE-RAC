@@ -9,7 +9,7 @@ export type RichTextProps = {
   fields: Fields;
 };
 
-export const Default = (props: RichTextProps): JSX.Element => {
+export const Default = (props: RichTextProps) => {
   const text = props.fields ? (
     <JssRichText field={props.fields.Text} />
   ) : (
@@ -27,7 +27,7 @@ export const Default = (props: RichTextProps): JSX.Element => {
   );
 };
 
-export const CompanyIntroduction = (props: RichTextProps): JSX.Element => {
+export const CompanyIntroduction = (props: RichTextProps) => {
   const text = props.fields ? (
     <JssRichText field={props.fields.Text} />
   ) : (

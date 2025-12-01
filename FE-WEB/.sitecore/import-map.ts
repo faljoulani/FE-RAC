@@ -5,9 +5,9 @@ import { combineImportEntries, defaultImportEntries } from '@sitecore-content-sd
 
 import React from 'react';
 import { RichText } from '@sitecore-jss/sitecore-jss-nextjs';
+import CardStaticUI from 'src/UI/Components/TestComponents/CardStaticUI';
 import TermsOfUseHeader from 'src/UI/Components/TestComponents/Terms';
 import PrivacyPolicyHeader from 'src/UI/Components/TestComponents/Privacy';
-import CardStaticUI from 'src/UI/Components/TestComponents/CardStaticUI';
 
 const importMap = [
   {
@@ -23,6 +23,12 @@ const importMap = [
     ]
   },
   {
+    module: 'src/UI/Components/TestComponents/CardStaticUI',
+    exports: [
+      { name: 'default', value: CardStaticUI },
+    ]
+  },
+  {
     module: 'src/UI/Components/TestComponents/Terms',
     exports: [
       { name: 'default', value: TermsOfUseHeader },
@@ -32,12 +38,6 @@ const importMap = [
     module: 'src/UI/Components/TestComponents/Privacy',
     exports: [
       { name: 'default', value: PrivacyPolicyHeader },
-    ]
-  },
-  {
-    module: 'src/UI/Components/TestComponents/CardStaticUI',
-    exports: [
-      { name: 'default', value: CardStaticUI },
     ]
   }
 ];

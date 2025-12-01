@@ -65,9 +65,9 @@ export default function EmployeeSpotlight() {
             clickable: true,
           }}
           onBeforeInit={(swiper) => {
-            swiper.params.navigation.prevEl = prevRef.current;
-            swiper.params.navigation.nextEl = nextRef.current;
-            swiper.params.pagination.el = paginationRef.current;
+            // swiper.params.navigation.prevEl = prevRef.current;
+            // swiper.params.navigation.nextEl = nextRef.current;
+            // swiper.params.pagination.el = paginationRef.current;
           }}
           className="static w-full h-[350px] rounded-none"
         >
