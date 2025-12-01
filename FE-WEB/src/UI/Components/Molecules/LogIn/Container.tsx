@@ -9,7 +9,7 @@ import CardModern from '../LoginCard/CardModern';
 export default function CardModernExample() {
   const handleSSO = () => {
     // Redirect to SSO endpoint
-    window.location.href = '/api/auth/sso';
+    window.location.href = '/api/saml/login';
   };
 
   const handleLanguageChange = (lang: string) => {

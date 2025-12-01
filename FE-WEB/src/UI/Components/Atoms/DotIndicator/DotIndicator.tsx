@@ -321,28 +321,28 @@ export default function DotIndicator({
     </div>
   );
 
-  if (interactive) {
-    return (
-      <button
-        type="button"
-        onClick={onPress}
-        onMouseEnter={handleMouseEnter}
-        onMouseLeave={handleMouseLeave}
-        onMouseDown={handleMouseDown}
-        onMouseUp={handleMouseUp}
-        onFocus={handleFocus}
-        onBlur={handleBlur}
-        onKeyDown={handleKeyDown}
-        onKeyUp={handleKeyUp}
-        onTouchStart={handleTouchStart}
-        onTouchEnd={handleTouchEnd}
-        className="p-0 bg-transparent border-0"
-        aria-pressed={active}
-      >
-        {defaultContent}
-      </button>
-    );
-  }
+  // if (interactive) {
+  //   return (
+  //     <button
+  //       type="button"
+  //       onClick={onPress}
+  //       onMouseEnter={handleMouseEnter}
+  //       onMouseLeave={handleMouseLeave}
+  //       onMouseDown={handleMouseDown}
+  //       onMouseUp={handleMouseUp}
+  //       onFocus={handleFocus}
+  //       onBlur={handleBlur}
+  //       onKeyDown={handleKeyDown}
+  //       onKeyUp={handleKeyUp}
+  //       onTouchStart={handleTouchStart}
+  //       onTouchEnd={handleTouchEnd}
+  //       className="p-0 bg-transparent border-0"
+  //       aria-pressed={active}
+  //     >
+  //       {defaultContent}
+  //     </button>
+  //   );
+  // }
 
   return defaultContent;
 }

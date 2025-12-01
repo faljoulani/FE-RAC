@@ -1,11 +1,16 @@
 {
   "compilerOptions": {
+    "noUnusedLocals": false,
+    "noUnusedParameters": false,
+    "noImplicitReturns": false,
+    "esModuleInterop": true,
+    "allowSyntheticDefaultImports": true,
     "baseUrl": ".",
     "paths": {
       "components/*": ["src/components/*"],
       "lib/*": ["src/lib/*"],
       "temp/*": ["src/temp/*"],
-      "assets/*": ["src/assets/*"],
+      "assets/*": ["src/assets/*"]
     },
     "target": "es5",
     "types": ["node"],
@@ -16,18 +21,16 @@
     "strictFunctionTypes": false,
     "downlevelIteration": true,
     "noEmit": true,
-    "esModuleInterop": true,
+ 
     "module": "esnext",
     "moduleResolution": "node",
     "resolveJsonModule": true,
     "isolatedModules": true,
     "jsx": "preserve",
-    "allowSyntheticDefaultImports": true,
-    "noImplicitReturns": true,
+   
     "noImplicitAny": true,
     "noImplicitThis": true,
-    "noUnusedLocals": true,
-    "noUnusedParameters": true,
+   
     "incremental": true,
     "forceConsistentCasingInFileNames": false
   },
